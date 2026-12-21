@@ -1,0 +1,97 @@
+{
+  "search_engines_and_services": [
+    {
+      "name": "Baidu",
+      "url": "https://baidu.com",
+      "description_en": "The most popular search engine in China.",
+      "description_ru": "Самая популярная поисковая система в Китае."
+    },
+    {
+      "name": "Bing",
+      "url": "https://bing.com",
+      "description_en": "Microsoft's search engine, the second most popular globally, supporting advanced search operators.",
+      "description_ru": "Поисковая система от Microsoft, вторая по популярности в мире; поддерживает расширенные поисковые запросы."
+    },
+    {
+      "name": "binsearch.info",
+      "url": "https://binsearch.info",
+      "description_en": "A search engine for binary Usenet newsgroups.",
+      "description_ru": "Поисковик по бинарным новостным группам сети Usenet."
+    },
+    {
+      "name": "Common Crawl",
+      "url": "https://commoncrawl.org",
+      "description_en": "An open repository of web crawl data freely accessible for analysis.",
+      "description_ru": "Открытый репозиторий данных веб-краулинга, доступный для анализа любому пользователю."
+    },
+    {
+      "name": "DuckDuckGo",
+      "url": "https://duckduckgo.com",
+      "description_en": "A privacy-focused search engine aggregating results from multiple sources with search syntax support.",
+      "description_ru": "Ориентированный на конфиденциальность поисковик, собирающий результаты из множества источников и поддерживающий поисковый синтаксис."
+    },
+    {
+      "name": "Google",
+      "url": "https://google.com",
+      "description_en": "The world's most popular search engine featuring advanced ranking and search operators.",
+      "description_ru": "Самая популярная в мире поисковая система со сложным ранжированием и поддержкой поисковых операторов."
+    },
+    {
+      "name": "Internet Archive Wayback Machine",
+      "url": "https://archive.org",
+      "description_en": "A digital archive of the World Wide Web and cultural artifacts.",
+      "description_ru": "Цифровая библиотека интернет-сайтов и других культурных материалов в электронном виде (веб-архив)."
+    },
+    {
+      "name": "Censys",
+      "url": "https://censys.io",
+      "description_en": "An internet intelligence search engine for security professionals indexing hosts, certificates, and exposed services.",
+      "description_ru": "Поисковик для специалистов по безопасности, индексирующий подключенную к интернету инфраструктуру (серверы, сертификаты, открытые сервисы)."
+    },
+    {
+      "name": "Shodan",
+      "url": "https://shodan.io",
+      "description_en": "A search engine for Internet-connected devices and network services (IoT, servers, cameras).",
+      "description_ru": "Сервис для поиска подключенных к интернету устройств и сетевых сервисов (IoT, серверы, камеры)."
+    }
+  ],
+  "web_server_and_tech_fingerprinting": [
+    {
+      "name": "Netcraft Site Report",
+      "url": "https://netcraft.com",
+      "description_en": "An online tool that scans websites for infrastructure details, including web server software.",
+      "description_ru": "Онлайн-сервис для анализа веб-сайтов и сбора сведений об их инфраструктуре, включая данные о веб-сервере."
+    },
+    {
+      "name": "Nikto",
+      "url": "https://github.com",
+      "description_en": "An open-source command-line web server scanner for known vulnerabilities, insecure files, and misconfigurations.",
+      "description_ru": "Консольный сканер веб-серверов с открытым исходным кодом для поиска известных уязвимостей, небезопасных файлов и ошибок конфигурации."
+    },
+    {
+      "name": "Nmap (and Zenmap)",
+      "url": "https://nmap.org",
+      "description_en": "An open-source command-line utility for network discovery and port scanning, also available with the Zenmap GUI.",
+      "description_ru": "Утилита командной строки с открытым исходным кодом для исследования сети и сканирования портов, которая также имеет графический интерфейс Zenmap."
+    },
+    {
+      "name": "WhatWeb",
+      "url": "https://github.com",
+      "description_en": "A web scanner that identifies web server software, CMS platforms, frameworks, and other technologies.",
+      "description_ru": "Сканер веб-приложений для определения используемого программного обеспечения веб-сервера, CMS, фреймворков и других технологий."
+    },
+    {
+      "name": "httpx",
+      "url": "https://github.com",
+      "description_en": "A fast multi-purpose HTTP toolkit that detects web server software and tech stacks using the -tech-detect flag.",
+      "description_ru": "Быстрый многоцелевой HTTP-инструмент, который с флагом -tech-detect определяет технологии веб-сервера и стек приложения."
+    },
+    {
+      "name": "Default 404 Pages | 0xdf hacks stuff",
+      "url": "https://gitlab.io",
+      "description_en": "A cheatsheet of default 404 error pages for popular web servers and frameworks (nginx, Apache, IIS, Flask, Django, FastAPI, Laravel, Spring Boot, etc.) used to fingerprint tech stacks.",
+      "description_ru": "Шпаргалка с примерами стандартных страниц ошибки 404 для популярных веб-серверов и фреймворков (nginx, Apache, IIS, Flask, Django, FastAPI, Laravel, Spring Boot и др.), позволяющая определить стек технологий сайта при разведке."
+    }
+  ]
+}
+

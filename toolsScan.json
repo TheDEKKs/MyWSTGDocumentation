@@ -1,0 +1,23 @@
+{
+  "archive_url_collection": [
+    {
+      "name": "gau",
+      "url": "https://github.com/lc/gau",
+      "description_en": "Fetches known URLs from AlienVault OTX, the Wayback Machine, and Common Crawl.",
+      "description_ru": "Собирает известные URL-адреса из AlienVault OTX, Wayback Machine и Common Crawl."
+    },
+    {
+      "name": "waybackurls",
+      "url": "https://github.com/tomnomnom/waybackurls",
+      "description_en": "Fetches known URLs for a specified domain from the Wayback Machine.",
+      "description_ru": "Извлекает известные URL-адреса для указанного домена из Wayback Machine."
+    },
+    {
+      "name": "waymore",
+      "url": "https://github.com/xnl-h4ck3r/waymore",
+      "description_en": "Expands coverage across Wayback Machine, Common Crawl, AlienVault OTX, URLScan, and VirusTotal, and can download archived server responses.",
+      "description_ru": "Расширяет охват по базам Wayback Machine, Common Crawl, AlienVault OTX, URLScan и VirusTotal, а также умеет скачивать архивные ответы сервера."
+    }
+  ]
+}
+
