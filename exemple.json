@@ -1,0 +1,43 @@
+{
+  "title_ru": "Название графа",
+  "title_en": "Graph title",
+  "description": {
+    "ru": "Описание всего файла.",
+    "en": "Description of the whole file."
+  },
+  "first_array": {
+    "title_ru": "Название первого массива",
+    "title_en": "First array title",
+    "description_ru": "Описание первого массива.",
+    "description_en": "Description of the first array.",
+    "items": [
+      {
+        "name": "Название записи",
+        "url": "https://example.com",
+        "description_ru": "Описание записи на русском.",
+        "description_en": "Item description in English."
+      },
+      {
+        "name": "Запись с дополнительными полями",
+        "url": "https://example.com/tool",
+        "description_ru": "Любые другие поля появятся в таблице «Поля».",
+        "description_en": "Any other fields appear in the Fields table.",
+        "tags": ["tag1", "tag2"],
+        "command": "tool -u https://example.com"
+      }
+    ]
+  },
+  "second_array": {
+    "title_ru": "Название второго массива",
+    "title_en": "Second array title",
+    "description_ru": "Описание второго массива.",
+    "description_en": "Description of the second array.",
+    "items": [
+      {
+        "name": "Ещё одна запись",
+        "description_ru": "Поле url необязательно.",
+        "description_en": "The url field is optional."
+      }
+    ]
+  }
+}

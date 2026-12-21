@@ -1,0 +1,49 @@
+{
+  "title_ru": "Инструменты сканирования",
+  "title_en": "Scanning tools",
+  "archive_url_collection": {
+    "title_ru": "Сбор URL из архивов",
+    "title_en": "Archive URL collection",
+    "description_ru": "Инструменты для сбора URL-адресов из веб-архивов и открытых баз.",
+    "description_en": "Tools for collecting URLs from web archives and public data sources.",
+    "items": [
+      {
+        "name": "gau",
+        "url": "https://github.com/lc/gau",
+        "description_en": "Fetches known URLs from AlienVault OTX, the Wayback Machine, and Common Crawl.",
+        "description_ru": "Собирает известные URL-адреса из AlienVault OTX, Wayback Machine и Common Crawl.",
+        "tags": [
+          "urls",
+          "archive",
+          "cli"
+        ]
+      },
+      {
+        "name": "waybackurls",
+        "url": "https://github.com/tomnomnom/waybackurls",
+        "description_en": "Fetches known URLs for a specified domain from the Wayback Machine.",
+        "description_ru": "Извлекает известные URL-адреса для указанного домена из Wayback Machine.",
+        "tags": [
+          "urls",
+          "archive",
+          "cli"
+        ]
+      },
+      {
+        "name": "waymore",
+        "url": "https://github.com/xnl-h4ck3r/waymore",
+        "description_en": "Expands coverage across Wayback Machine, Common Crawl, AlienVault OTX, URLScan, and VirusTotal, and can download archived server responses.",
+        "description_ru": "Расширяет охват по базам Wayback Machine, Common Crawl, AlienVault OTX, URLScan и VirusTotal, а также умеет скачивать архивные ответы сервера.",
+        "tags": [
+          "urls",
+          "archive",
+          "cli"
+        ]
+      }
+    ]
+  },
+  "description": {
+    "ru": "Инструменты для сбора информации при сканировании сайтов.",
+    "en": "Tools for gathering information when scanning websites."
+  }
+}

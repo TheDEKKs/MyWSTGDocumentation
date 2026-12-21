@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Граф JSON-файлов</title>
+<script src="https://cdn.jsdelivr.net/npm/vis-network@9.1.9/standalone/umd/vis-network.min.js"></script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><span id="stats">Граф JSON-файлов</span><span id="langs"><button data-l="auto">Авто</button> <button data-l="ru">RU</button> <button data-l="en">EN</button></span><span id="hiddenCount"></span><button id="fit">Вписать в экран</button><input id="search" type="search" placeholder="Поиск по JSON" autocomplete="off"><label><span id="spreadLabel">Расстояние</span> <input id="spread" type="range" min="1" max="4" step="0.25" value="1"></label><button id="hideAll">Свернуть всё</button><button id="showAll">Развернуть всё</button><button id="filesBtn"></button></header>
+<div id="graph"></div>
+<div id="results" hidden></div>
+<div id="status">Загрузка файлов…</div>
+<aside id="files"></aside>
+<aside id="panel">
+  <button id="close">Закрыть</button>
+  <div id="level"></div>
+  <h2 id="title"></h2>
+  <p><button id="toggle"></button></p>
+  <div id="desc"></div>
+  <div id="fields"></div>
+  <div id="children"></div>
+  <details><summary id="rawLabel">Сырые данные (JSON)</summary><pre id="raw"></pre></details>
+</aside>
+<script>
+const $ = id => document.getElementById(id);
+const nodes = new vis.DataSet(), edges = [], info = new Map();
+const collapsed = new Set(), removed = new Set();
+const moving = new Map(); // узлы, которые ещё догоняют родителя
+let lang = 'auto', current = null, network = null;
+
+const isObj = v => v !== null && typeof v === 'object' && !Array.isArray(v);
+
+async function get(url, type = 'json') {
+  const r = await fetch(url, { cache: 'no-cache' });
+  if (!r.ok) throw new Error(r.status === 403 ? t('лимит запросов GitHub API, повторите позже', 'GitHub API rate limit, try again later') : 'HTTP ' + r.status);
+  return r[type]();
+}
+
+async function listFiles() {
+  // ?repo=владелец/репозиторий нужен только для своего домена
+  let repo = new URLSearchParams(location.search).get('repo');
+  if (!repo && location.hostname.endsWith('.github.io')) {
+    const owner = location.hostname.split('.')[0];
+    const parts = location.pathname.split('/');
+    // parts[1] — имя репозитория, если за ним есть "/"
+    repo = owner + '/' + (parts.length > 2 ? parts[1] : location.hostname);
+  }
+  if (repo) {
+    const list = await get(`https://api.github.com/repos/${repo}/contents/json`);
+    return list.filter(f => f.type === 'file' && /\.json$/i.test(f.name)).map(f => f.name);
+  }
+  // Локально: разбираем листинг папки, который отдаёт веб-сервер
+  const doc = new DOMParser().parseFromString(await get('json/', 'text'), 'text/html');
+  const names = [...doc.querySelectorAll('a[href]')]
+    .map(a => decodeURIComponent(a.getAttribute('href').split('?')[0]).split('/').pop())
+    .filter(n => /\.json$/i.test(n));
+  return [...new Set(names)];
+}
+
+const STYLES = [
+  null,
+  { size: 26, color: '#e0b35a', font: 16 },
+  { size: 16, color: '#8b9096', font: 13 },
+  { size: 9,  color: '#4a4e54', font: 12 }
+];
+
+const PALETTE = ['#b59b6a', '#6f93ad', '#7fa184', '#a9848f', '#8f86ac', '#b0806a', '#6a9e9c', '#9a9c70'];
+const shade = (hex, f) => '#' + [1, 3, 5].map(i => Math.round(parseInt(hex.slice(i, i + 2), 16) * f).toString(16).padStart(2, '0')).join('');
+let files = 0;
+
+function addNode(level, title, data, parent) {
+  const id = info.size, s = STYLES[level];
+  nodes.add({
+    id, label: title.length > 40 ? title.slice(0, 39) + '…' : title,
+    shape: 'dot', size: s.size,
+    color: { background: s.color, border: '#aeb3b9', highlight: { background: s.color, border: '#fff' } },
+    font: { color: '#e4e6e8', size: s.font }
+  });
+  const base = parent === undefined ? PALETTE[files++ % PALETTE.length] : info.get(parent).base_color;
+  const color = shade(base, [1, 1, 0.82, 0.64][level]);
+  info.set(id, { level, title, data, parent, children: [], base_color: base, color });
+  if (parent !== undefined) info.get(parent).children.push(id);
+  if (parent !== undefined) edges.push({ from: parent, to: id, color: { color: shade(base, 0.6) } });
+  return id;
+}
+
+function parseFile(name, json) {
+  const root = isObj(json) ? json : { items: json };
+  const rootId = addNode(1, String((typeof root.title === 'string' && root.title) || root.name || name), root);
+  for (const [key, value] of Object.entries(root)) {
+    // массив задаётся как [...] или как { description_ru, description_en, items: [...] }
+    const items = Array.isArray(value) ? value : isObj(value) && value.items;
+    if (key === 'description' || !Array.isArray(items)) continue;
+    const branch = addNode(2, key, value, rootId);
+    nodes.update({ id: branch, label: `${key} (${items.length})` });
+    items.forEach((item, i) => {
+      const title = isObj(item) ? item.title || item.name || item.id || `${key} ${i + 1}` : item;
+      addNode(3, String(title), item, branch);
+    });
+  }
+}
+
+function refresh() {
+  // родитель всегда создан раньше потомка, поэтому хватает одного прохода
+  const hidden = new Set();
+  for (const [id, n] of info) {
+    if (removed.has(id) || hidden.has(n.parent) || collapsed.has(n.parent)) hidden.add(id);
+  }
+  nodes.update([...info].map(([id, n]) => {
+    const name = titleOf(n);
+    const base = (name.length > 40 ? name.slice(0, 39) + '…' : name) + (n.level === 2 ? ` (${n.children.length})` : '');
+    const lost = n.children.filter(c => removed.has(c)).length;
+    const mark = collapsed.has(id) ? `\n[+] ${t('свёрнуто', 'collapsed')}: ${n.children.length}` : lost ? `\n${t('скрыто', 'hidden')}: ${lost}` : '';
+    const s = STYLES[n.level], sel = id === current;
+    const fill = sel ? '#00d8ff' : n.color;
+    return {
+      id, hidden: hidden.has(id), label: base + mark,
+      borderWidth: sel ? 5 : mark ? 3 : 1, borderWidthSelected: 5,
+      size: sel ? Math.max(s.size * 1.6, 22) : s.size,
+      shadow: sel ? { enabled: true, color: '#00d8ff', size: 30, x: 0, y: 0 } : false,
+      font: sel ? { color: '#000', size: s.font + 5, background: '#00d8ff' } : { color: '#e4e6e8', size: s.font, background: 'transparent' }, shapeProperties: { borderDashes: mark ? [4, 3] : false },
+      color: { background: fill, border: sel ? '#fff' : mark ? '#ffd040' : '#aeb3b9', highlight: { background: fill, border: '#fff' } }
+    };
+  }));
+  $('hiddenCount').textContent = hidden.size ? `${t('Скрыто узлов', 'Hidden nodes')}: ${hidden.size}` : '';
+}
+
+function el(tag, text) {
+  const e = document.createElement(tag);
+  if (text !== undefined) e.textContent = text;
+  return e;
+}
+
+function valueNode(v) {
+  if (typeof v === 'string' && /^https?:\/\/\S+$/i.test(v)) {
+    const a = el('a', v);
+    a.href = v; a.target = '_blank'; a.rel = 'noopener noreferrer';
+    return a;
+  }
+  if (Array.isArray(v)) {
+    const box = el('div');
+    v.forEach(x => { const row = el('div'); row.append(valueNode(x)); box.append(row); });
+    return box;
+  }
+  return document.createTextNode(isObj(v) ? JSON.stringify(v) : String(v));
+}
+
+function select(id) {
+  current = id;
+  network.selectNodes([id]);
+  render();
+}
+
+function titleOf(n) {
+  const d = isObj(n.data) ? n.data : {};
+  const l = uiLang(), other = l === 'ru' ? 'en' : 'ru';
+  return d['title_' + l] || d.title?.[l] || d['title_' + other] || d.title?.[other] || n.title;
+}
+
+function describe(data) {
+  // оба формата: description: {ru, en} и description_ru / description_en
+  const d = !isObj(data) ? null : data.description ||
+    (data.description_ru || data.description_en ? { ru: data.description_ru, en: data.description_en } : null);
+  if (!d) return t('Описания нет.', 'No description.');
+  if (typeof d === 'string') return d;
+  const want = uiLang();
+  if (d[want]) return d[want];
+  const other = want === 'ru' ? 'en' : 'ru';
+  return d[other] ? `[${other.toUpperCase()}] ${d[other]}` : t('Описания нет.', 'No description.');
+}
+
+function render() {
+  const node = info.get(current), { level, data } = node;
+  const title = titleOf(node);
+  $('title').textContent = title;
+  $('level').textContent = t('Уровень ', 'Level ') + level + ': ' + t(['', 'файл', 'массив', 'запись'], ['', 'file', 'array', 'record'])[level];
+  $('desc').textContent = describe(data);
+  $('raw').textContent = JSON.stringify(data, null, 2);
+
+  const skip = ['tags', 'title', 'title_ru', 'title_en', 'description', 'description_ru', 'description_en', 'items'];
+  const table = el('table');
+  if (isObj(data)) {
+    for (const [k, v] of Object.entries(data)) {
+      const isBranch = level === 1 && (Array.isArray(v) || (isObj(v) && Array.isArray(v.items)));
+      if (skip.includes(k) || isBranch) continue;
+      const tr = el('tr'), td = el('td');
+      td.append(valueNode(v));
+      tr.append(el('th', k), td);
+      table.append(tr);
+    }
+  } else if (level === 3) $('desc').replaceChildren(valueNode(data));
+  $('fields').replaceChildren(...(table.rows.length ? [el('h3', t('Поля', 'Fields')), table] : []));
+
+  const tags = tagsOf(data);
+  if (tags.length) $('fields').prepend(el('h3', t('Теги', 'Tags')), ...tags.map(tag => tagLink(tag)));
+  const kids = info.get(current).children;
+  const list = el('ul');
+  kids.forEach(id => {
+    const off = removed.has(id) || collapsed.has(current);
+    const li = el('li'), btn = el('button', titleOf(info.get(id)) + (off ? t(' (скрыто)', ' (hidden)') : ''));
+    btn.className = off ? 'link off' : 'link';
+    btn.onclick = () => {
+      collapsed.delete(current); removed.delete(id); refresh(); select(id);
+    };
+    li.append(btn);
+    list.append(li);
+  });
+  $('children').replaceChildren(...(kids.length ? [el('h3', t('Содержимое: ', 'Contents: ') + kids.length), list] : []));
+  $('toggle').textContent = !kids.length ? t('Скрыть узел', 'Hide node') : collapsed.has(current) ? t('Развернуть', 'Expand') : t('Свернуть', 'Collapse');
+  document.querySelectorAll('#langs [data-l]').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === lang));
+  $('files').classList.remove('open');
+  $('panel').classList.add('open');
+  refresh();
+}
+
+function close() {
+  $('panel').classList.remove('open');
+  if (network) network.unselectAll();
+  current = null;
+  refresh();
+}
+
+$('close').onclick = close;
+function toggle(id) {
+  if (!info.get(id).children.length) return;
+  if (!collapsed.delete(id)) collapsed.add(id);
+  refresh();
+}
+$('toggle').onclick = () => {
+  if (info.get(current).children.length) { toggle(current); render(); }
+  else { removed.add(current); refresh(); close(); }
+};
+$('hideAll').onclick = () => {
+  for (const [id, n] of info) if (n.children.length) collapsed.add(id);
+  refresh();
+  if ($('panel').classList.contains('open')) render();
+};
+$('showAll').onclick = () => {
+  collapsed.clear(); removed.clear(); refresh();
+  if ($('panel').classList.contains('open')) render();
+};
+$('fit').onclick = () => network && network.fit();
+addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+$('langs').onclick = e => {
+  if (e.target.dataset.l) { lang = e.target.dataset.l;
+  try { localStorage.setItem('lang', lang); } catch {}
+  applyLang(); }
+};
+
+// свои поля узла, без вложенных записей
+function ownText({ level, title, data }) {
+  let own = data;
+  if (isObj(data) && level < 3) {
+    own = Object.fromEntries(Object.entries(data).filter(([, v]) => !Array.isArray(v) && !(isObj(v) && v.items)));
+  } else if (level === 2) own = '';
+  return norm(title + ' ' + JSON.stringify(own));
+}
+const norm = t => t.toLowerCase().replaceAll('ё', 'е');
+
+function reveal(id) {
+  for (let p = info.get(id).parent; p !== undefined; p = info.get(p).parent) {
+    collapsed.delete(p); removed.delete(p);
+  }
+  removed.delete(id);
+  refresh();
+  select(id);
+  network.focus(id, { scale: 1, offset: { x: innerWidth > 900 ? -210 : 0, y: 0 } });
+}
+
+let found = [], active = 0;
+function mark(i) {
+  const items = $('results').querySelectorAll('button');
+  if (!items.length) return;
+  active = (i + items.length) % items.length;
+  items.forEach((b, n) => b.classList.toggle('active', n === active));
+  items[active].scrollIntoView({ block: 'nearest' });
+}
+function search() {
+  const q = norm($('search').value.trim());
+  // «tag: cli архив» — все указанные теги и все остальные слова сразу
+  const tags = [];
+  const words = q.replace(/(?:#|(?:tag|teg|тег)\s*:)\s*([^\s,]*)/g, (_, tag) => { tags.push(tag); return ' '; })
+    .split(/[\s,]+/).filter(Boolean);
+  found = q ? [...info].filter(([, n]) => {
+    const own = tagsOf(n.data).map(norm);
+    if (!tags.every(tag => own.some(x => x.startsWith(tag)))) return false;
+    const text = ownText(n);
+    return words.every(w => text.includes(w));
+  }).map(([id]) => id) : [];
+  const rows = found.map(id => {
+    const n = info.get(id), b = el('button', titleOf(n));
+    b.className = 'link';
+    if (n.parent !== undefined) b.append(el('small', ' — ' + titleOf(info.get(n.parent))));
+    b.onclick = () => { $('results').hidden = true; reveal(id); };
+    return b;
+  });
+  $('results').replaceChildren(el('div', t('Найдено: ', 'Found: ') + found.length), ...rows);
+  $('results').hidden = !q;
+  const box = $('search').getBoundingClientRect();
+  $('results').style.left = Math.max(0, Math.min(box.left, innerWidth - 360)) + 'px';
+  $('results').style.top = box.bottom + 2 + 'px';
+  mark(0);
+}
+$('search').oninput = () => network && search();
+$('search').onfocus = () => network && search();
+$('search').onkeydown = e => {
+  if (e.key === 'Escape') { $('results').hidden = true; e.stopPropagation(); return; }
+  if (!['ArrowDown', 'ArrowUp', 'Enter'].includes(e.key)) return;
+  e.preventDefault();
+  if ($('results').hidden) { if (network) search(); return; }
+  if (e.key === 'Enter') {
+    if (found.length) { $('results').hidden = true; reveal(found[active]); }
+  } else mark(active + (e.key === 'ArrowDown' ? 1 : -1));
+};
+
+// k — множитель расстояния от ползунка
+function physics(k) {
+  return {
+    solver: 'forceAtlas2Based',
+    forceAtlas2Based: { gravitationalConstant: -150 * k, centralGravity: 0.005, springLength: 180 * k, springConstant: 0.04, damping: 0.35, avoidOverlap: 0.8 },
+    minVelocity: 0.2,
+    stabilization: { iterations: 150 }
+  };
+}
+let spread = 1;
+$('spread').oninput = e => {
+  if (!network) return;
+  const k = e.target.value / spread;
+  spread = +e.target.value;
+  network.setOptions({ physics: false });
+  moving.clear();
+  const all = Object.entries(network.getPositions());
+  const cx = all.reduce((sum, [, p]) => sum + p.x, 0) / all.length;
+  const cy = all.reduce((sum, [, p]) => sum + p.y, 0) / all.length;
+  for (const [id, p] of all) network.moveNode(+id, cx + (p.x - cx) * k, cy + (p.y - cy) * k);
+};
+
+// язык интерфейса: по браузеру, кнопки RU / EN переключают вручную
+const uiLang = () => lang !== 'auto' ? lang : navigator.language.startsWith('ru') ? 'ru' : 'en';
+const t = (ru, en) => uiLang() === 'ru' ? ru : en;
+function applyUI() {
+  document.documentElement.lang = uiLang();
+  document.title = t('Граф JSON-файлов', 'JSON file graph');
+  $('search').placeholder = t('Поиск, tag: тег', 'Search, tag: name');
+  $('spreadLabel').textContent = t('Расстояние', 'Spacing');
+  $('hideAll').textContent = t('Свернуть всё', 'Collapse all');
+  $('showAll').textContent = t('Развернуть всё', 'Expand all');
+  $('fit').textContent = t('Вписать в экран', 'Fit to screen');
+  $('close').textContent = t('Закрыть', 'Close');
+  $('rawLabel').textContent = t('Сырые данные (JSON)', 'Raw data (JSON)');
+  document.querySelector('[data-l=auto]').textContent = t('Авто', 'Auto');
+  const count = level => [...info.values()].filter(n => n.level === level).length;
+  $('stats').textContent = info.size
+    ? t(`Файлов: ${count(1)}, массивов: ${count(2)}, записей: ${count(3)}`, `Files: ${count(1)}, arrays: ${count(2)}, records: ${count(3)}`)
+    : t('Граф JSON-файлов', 'JSON file graph');
+}
+
+const tagsOf = data => isObj(data) && Array.isArray(data.tags) ? data.tags.map(String) : [];
+function tagLink(tag, count) {
+  const b = el('button', '#' + tag + (count ? ` (${count})` : ''));
+  b.className = 'link tag';
+  b.onclick = () => {
+    if (!network) return;
+    $('search').value = 'tag: ' + tag + ' ';
+    $('search').focus();
+    search();
+  };
+  return b;
+}
+
+function renderFiles() {
+  const rows = [...info].filter(([, n]) => n.level === 1).map(([id, n]) => {
+    const b = el('button', titleOf(n)), dot = el('span'), li = el('li');
+    b.className = 'link';
+    dot.className = 'dot';
+    dot.style.background = n.color;
+    b.prepend(dot);
+    b.onclick = () => reveal(id);
+    const records = n.children.reduce((sum, c) => sum + info.get(c).children.length, 0);
+    li.append(b, el('small', `${t('массивов', 'arrays')}: ${n.children.length}, ${t('записей', 'records')}: ${records}`));
+    return li;
+  });
+  const list = el('ul');
+  list.append(...rows);
+  const counts = new Map();
+  for (const n of info.values()) for (const tag of tagsOf(n.data)) counts.set(tag, (counts.get(tag) ?? 0) + 1);
+  const cloud = el('div');
+  cloud.append(...[...counts].sort((a, b) => a[0].localeCompare(b[0])).map(([tag, c]) => tagLink(tag, c)));
+  $('files').replaceChildren(el('h2', t('Графы', 'Graphs')), list, ...(counts.size ? [el('h3', t('Теги', 'Tags')), cloud] : []));
+  $('filesBtn').textContent = t('Список графов', 'Graph list');
+}
+$('filesBtn').onclick = () => {
+  const show = !$('files').classList.contains('open');
+  if (show) close();
+  $('files').classList.toggle('open', show);
+};
+
+function applyLang() {
+  applyUI();
+  renderFiles();
+  document.querySelectorAll('#langs [data-l]').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === lang));
+  refresh();
+  if ($('panel').classList.contains('open')) render();
+  if (!$('results').hidden) search();
+}
+try { lang = localStorage.getItem('lang') || 'auto'; } catch {}
+
+(async () => {
+  applyLang();
+  $('status').textContent = t('Загрузка файлов…', 'Loading files…');
+  try {
+    const names = await listFiles();
+    if (!names.length) throw new Error(t('в папке json/ нет файлов .json', 'no .json files in json/'));
+    const results = await Promise.allSettled(names.map(n => get('json/' + encodeURIComponent(n))));
+    const errors = [];
+    results.forEach((r, i) => {
+      if (r.status === 'fulfilled') parseFile(names[i], r.value);
+      else errors.push(`${t('Не прочитан', 'Could not read')} ${names[i]}: ${r.reason.message}`);
+    });
+    network = new vis.Network($('graph'), { nodes, edges }, {
+      physics: physics(1.5),
+      edges: { color: '#5a5f66', smooth: false },
+      interaction: { hover: true }
+    });
+    network.on('click', p => {
+      $('results').hidden = true;
+      if (p.nodes.length) { current = p.nodes[0]; render(); }
+      else close();
+    });
+    // физика нужна только для начальной расстановки, дальше всё двигает пользователь
+    network.once('stabilizationIterationsDone', () => network.setOptions({ physics: false }));
+
+    // ветвь догоняет родителя на пружинах; с Shift двигается только сам узел
+    let drag = null, frame = 0;
+    const subtree = id => info.get(id).children.flatMap(c => [c, ...subtree(c)]);
+    const tick = () => {
+      for (const [id, m] of moving) {
+        const p = network.getPosition(id);
+        m.vx = (m.vx + (m.x - p.x) * m.k) * 0.74;
+        m.vy = (m.vy + (m.y - p.y) * m.k) * 0.74;
+        network.moveNode(id, p.x + m.vx, p.y + m.vy);
+        if (Math.hypot(m.x - p.x, m.y - p.y) < 0.5 && Math.hypot(m.vx, m.vy) < 0.5) moving.delete(id);
+      }
+      frame = moving.size ? requestAnimationFrame(tick) : 0;
+    };
+    network.on('dragStart', p => {
+      if (!p.nodes.length) return;
+      const id = p.nodes[0];
+      moving.delete(id);
+      if (p.event.srcEvent?.shiftKey) return;
+      const from = network.getPosition(id);
+      // смещения берём от конечных позиций, чтобы форма ветви не искажалась
+      drag = { id, offsets: subtree(id).map(c => {
+        const at = moving.get(c) ?? network.getPosition(c);
+        return [c, at.x - from.x, at.y - from.y];
+      }) };
+    });
+    const follow = () => {
+      if (!drag) return;
+      const now = network.getPosition(drag.id);
+      for (const [c, dx, dy] of drag.offsets) {
+        const old = moving.get(c);
+        // записи чуть «ленивее» массивов, поэтому тянутся хвостом
+        moving.set(c, { x: now.x + dx, y: now.y + dy, vx: old?.vx ?? 0, vy: old?.vy ?? 0, k: info.get(c).level === 2 ? 0.12 : 0.06 });
+      }
+      if (!frame && moving.size) frame = requestAnimationFrame(tick);
+    };
+    network.on('dragging', follow);
+    network.on('dragEnd', () => { follow(); drag = null; });
+    network.on('doubleClick', p => {
+      if (p.nodes.length) { toggle(p.nodes[0]); render(); }
+    });
+    applyLang();
+    $('files').classList.add('open');
+    $('status').textContent = errors.join('\n');
+  } catch (e) {
+    $('status').textContent = t('Не удалось построить граф: ', 'Could not build the graph: ') + e.message +
+      t('\nЛокально запустите «python -m http.server» в папке проекта.', '\nTo run locally, start “python -m http.server” in the project folder.');
+  }
+})();
+</script>
+</body>
+</html>
