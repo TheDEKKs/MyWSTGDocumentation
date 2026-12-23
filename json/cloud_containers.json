@@ -1,0 +1,200 @@
+{
+  "title_ru": "Облака и контейнеры",
+  "title_en": "Cloud and containers",
+  "description": {
+    "ru": "Аудит облачных аккаунтов, хранилищ, Kubernetes и инфраструктуры как кода.",
+    "en": "Auditing cloud accounts, storage, Kubernetes and infrastructure as code."
+  },
+  "cloud": {
+    "title_ru": "Облачный аудит",
+    "title_en": "Cloud auditing",
+    "description_ru": "Проверка настроек AWS, Azure и GCP.",
+    "description_en": "Checking AWS, Azure and GCP configuration.",
+    "items": [
+      {
+        "name": "Prowler",
+        "url": "https://github.com/prowler-cloud/prowler",
+        "description_en": "Security best-practice assessment for AWS, Azure, GCP and Kubernetes.",
+        "description_ru": "Оценка безопасности AWS, Azure, GCP и Kubernetes по лучшим практикам.",
+        "tags": [
+          "cloud",
+          "audit",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "ScoutSuite",
+        "url": "https://github.com/nccgroup/ScoutSuite",
+        "description_en": "Multi-cloud security auditing tool.",
+        "description_ru": "Мультиоблачный аудит безопасности.",
+        "tags": [
+          "cloud",
+          "audit",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "Pacu",
+        "url": "https://github.com/RhinoSecurityLabs/pacu",
+        "description_en": "AWS exploitation framework for testing cloud accounts.",
+        "description_ru": "Фреймворк проверки безопасности аккаунтов AWS.",
+        "tags": [
+          "cloud",
+          "aws",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "CloudFox",
+        "url": "https://github.com/BishopFox/cloudfox",
+        "description_en": "Finds exploitable attack paths in cloud infrastructure.",
+        "description_ru": "Находит возможные пути атаки в облачной инфраструктуре.",
+        "tags": [
+          "cloud",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "cloud_enum",
+        "url": "https://github.com/initstring/cloud_enum",
+        "description_en": "Enumerates public resources in AWS, Azure and GCP.",
+        "description_ru": "Ищет публичные ресурсы в AWS, Azure и GCP.",
+        "tags": [
+          "cloud",
+          "recon",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "S3Scanner",
+        "url": "https://github.com/sa7mon/S3Scanner",
+        "description_en": "Scans for open S3 buckets and lists their contents.",
+        "description_ru": "Ищет открытые бакеты S3 и показывает содержимое.",
+        "tags": [
+          "cloud",
+          "aws",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "Steampipe",
+        "url": "https://steampipe.io",
+        "description_en": "Query cloud APIs using SQL for audits.",
+        "description_ru": "Запросы к облачным API на SQL для аудита.",
+        "tags": [
+          "cloud",
+          "audit",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "Cloudsplaining",
+        "url": "https://github.com/salesforce/cloudsplaining",
+        "description_en": "Identifies risky AWS IAM policies.",
+        "description_ru": "Находит рискованные политики AWS IAM.",
+        "tags": [
+          "cloud",
+          "aws",
+          "cli",
+          "open-source"
+        ]
+      }
+    ]
+  },
+  "kubernetes": {
+    "title_ru": "Kubernetes и Docker",
+    "title_en": "Kubernetes and Docker",
+    "description_ru": "Проверка кластеров и контейнеров.",
+    "description_en": "Checking clusters and containers.",
+    "items": [
+      {
+        "name": "kube-hunter",
+        "url": "https://github.com/aquasecurity/kube-hunter",
+        "description_en": "Hunts for security weaknesses in Kubernetes clusters.",
+        "description_ru": "Ищет слабые места в кластерах Kubernetes.",
+        "tags": [
+          "kubernetes",
+          "scanner",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "kube-bench",
+        "url": "https://github.com/aquasecurity/kube-bench",
+        "description_en": "Checks Kubernetes against the CIS benchmark.",
+        "description_ru": "Проверяет Kubernetes по стандарту CIS.",
+        "tags": [
+          "kubernetes",
+          "audit",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "Kubescape",
+        "url": "https://github.com/kubescape/kubescape",
+        "description_en": "Kubernetes security platform for risk and compliance.",
+        "description_ru": "Платформа безопасности Kubernetes: риски и соответствие.",
+        "tags": [
+          "kubernetes",
+          "audit",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "Falco",
+        "url": "https://falco.org",
+        "description_en": "Runtime threat detection for containers and Kubernetes.",
+        "description_ru": "Обнаружение угроз во время работы контейнеров и Kubernetes.",
+        "tags": [
+          "kubernetes",
+          "detection",
+          "open-source"
+        ]
+      },
+      {
+        "name": "Docker Bench for Security",
+        "url": "https://github.com/docker/docker-bench-security",
+        "description_en": "Checks Docker hosts against best practices.",
+        "description_ru": "Проверяет Docker-хосты на соответствие лучшим практикам.",
+        "tags": [
+          "docker",
+          "audit",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "Peirates",
+        "url": "https://github.com/inguardians/peirates",
+        "description_en": "Kubernetes penetration testing tool.",
+        "description_ru": "Инструмент тестирования Kubernetes на проникновение.",
+        "tags": [
+          "kubernetes",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "Checkov",
+        "url": "https://github.com/bridgecrewio/checkov",
+        "description_en": "Static analysis of Terraform, CloudFormation and other IaC.",
+        "description_ru": "Статический анализ Terraform, CloudFormation и другого IaC.",
+        "tags": [
+          "iac",
+          "cli",
+          "open-source"
+        ]
+      }
+    ]
+  }
+}

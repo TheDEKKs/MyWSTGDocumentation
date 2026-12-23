@@ -1,0 +1,241 @@
+{
+  "title_ru": "Мобильные приложения и реверс",
+  "title_en": "Mobile apps and reverse engineering",
+  "description": {
+    "ru": "Анализ Android и iOS приложений, дизассемблеры, отладчики и разбор прошивок.",
+    "en": "Android and iOS app analysis, disassemblers, debuggers and firmware analysis."
+  },
+  "mobile": {
+    "title_ru": "Мобильные приложения",
+    "title_en": "Mobile applications",
+    "description_ru": "Статический и динамический анализ приложений.",
+    "description_en": "Static and dynamic app analysis.",
+    "items": [
+      {
+        "name": "MobSF",
+        "url": "https://github.com/MobSF/Mobile-Security-Framework-MobSF",
+        "description_en": "Automated mobile app security testing framework for Android and iOS.",
+        "description_ru": "Автоматизированный анализ безопасности приложений Android и iOS.",
+        "tags": [
+          "mobile",
+          "framework",
+          "open-source"
+        ]
+      },
+      {
+        "name": "Frida",
+        "url": "https://frida.re",
+        "description_en": "Dynamic instrumentation toolkit for native apps.",
+        "description_ru": "Динамическая инструментация приложений.",
+        "tags": [
+          "mobile",
+          "instrumentation",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "Objection",
+        "url": "https://github.com/sensepost/objection",
+        "description_en": "Runtime mobile exploration built on Frida.",
+        "description_ru": "Исследование мобильных приложений на базе Frida.",
+        "tags": [
+          "mobile",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "jadx",
+        "url": "https://github.com/skylot/jadx",
+        "description_en": "Dex to Java decompiler with a GUI.",
+        "description_ru": "Декомпилятор Dex в Java с графическим интерфейсом.",
+        "tags": [
+          "android",
+          "decompiler",
+          "gui",
+          "open-source"
+        ]
+      },
+      {
+        "name": "Apktool",
+        "url": "https://apktool.org",
+        "description_en": "Reverse engineering of Android APK files.",
+        "description_ru": "Реверс-инжиниринг Android-приложений APK.",
+        "tags": [
+          "android",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "Drozer",
+        "url": "https://github.com/WithSecureLabs/drozer",
+        "description_en": "Android security assessment framework.",
+        "description_ru": "Фреймворк оценки безопасности Android.",
+        "tags": [
+          "android",
+          "framework",
+          "open-source"
+        ]
+      },
+      {
+        "name": "apkleaks",
+        "url": "https://github.com/dwisiswant0/apkleaks",
+        "description_en": "Scans APK files for URLs, endpoints and secrets.",
+        "description_ru": "Ищет в APK ссылки, эндпоинты и секреты.",
+        "tags": [
+          "android",
+          "secrets",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "Corellium",
+        "url": "https://www.corellium.com",
+        "description_en": "Virtual iOS and Android devices for security research.",
+        "description_ru": "Виртуальные устройства iOS и Android для исследований.",
+        "tags": [
+          "mobile",
+          "virtualization",
+          "commercial"
+        ]
+      }
+    ]
+  },
+  "reverse": {
+    "title_ru": "Реверс-инжиниринг",
+    "title_en": "Reverse engineering",
+    "description_ru": "Дизассемблеры, отладчики и анализ бинарных файлов.",
+    "description_en": "Disassemblers, debuggers and binary analysis.",
+    "items": [
+      {
+        "name": "Ghidra",
+        "url": "https://ghidra-sre.org",
+        "description_en": "NSA software reverse engineering suite.",
+        "description_ru": "Набор для реверс-инжиниринга от NSA.",
+        "tags": [
+          "reverse",
+          "disassembler",
+          "gui",
+          "open-source"
+        ]
+      },
+      {
+        "name": "IDA Free",
+        "url": "https://hex-rays.com/ida-free/",
+        "description_en": "Free version of the IDA disassembler.",
+        "description_ru": "Бесплатная версия дизассемблера IDA.",
+        "tags": [
+          "reverse",
+          "disassembler",
+          "gui",
+          "commercial"
+        ]
+      },
+      {
+        "name": "radare2",
+        "url": "https://rada.re",
+        "description_en": "Reverse engineering framework with command-line tools.",
+        "description_ru": "Фреймворк реверса с консольными инструментами.",
+        "tags": [
+          "reverse",
+          "framework",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "Cutter",
+        "url": "https://cutter.re",
+        "description_en": "GUI for the Rizin reverse engineering framework.",
+        "description_ru": "Графический интерфейс фреймворка Rizin.",
+        "tags": [
+          "reverse",
+          "gui",
+          "open-source"
+        ]
+      },
+      {
+        "name": "x64dbg",
+        "url": "https://x64dbg.com",
+        "description_en": "Open-source debugger for Windows.",
+        "description_ru": "Отладчик для Windows с открытым кодом.",
+        "tags": [
+          "debugger",
+          "windows",
+          "gui",
+          "open-source"
+        ]
+      },
+      {
+        "name": "Binary Ninja",
+        "url": "https://binary.ninja",
+        "description_en": "Interactive disassembler and decompiler platform.",
+        "description_ru": "Интерактивный дизассемблер и декомпилятор.",
+        "tags": [
+          "reverse",
+          "gui",
+          "commercial"
+        ]
+      },
+      {
+        "name": "pwndbg",
+        "url": "https://github.com/pwndbg/pwndbg",
+        "description_en": "GDB plugin for exploit development and reverse engineering.",
+        "description_ru": "Плагин GDB для разработки эксплойтов и реверса.",
+        "tags": [
+          "debugger",
+          "linux",
+          "open-source"
+        ]
+      },
+      {
+        "name": "pwntools",
+        "url": "https://github.com/Gallopsled/pwntools",
+        "description_en": "Python CTF and exploit development library.",
+        "description_ru": "Библиотека Python для CTF и разработки эксплойтов.",
+        "tags": [
+          "ctf",
+          "python",
+          "open-source"
+        ]
+      },
+      {
+        "name": "Detect It Easy",
+        "url": "https://github.com/horsicq/Detect-It-Easy",
+        "description_en": "Identifies file types, packers and compilers.",
+        "description_ru": "Определяет типы файлов, упаковщики и компиляторы.",
+        "tags": [
+          "reverse",
+          "gui",
+          "open-source"
+        ]
+      },
+      {
+        "name": "binwalk",
+        "url": "https://github.com/ReFirmLabs/binwalk",
+        "description_en": "Firmware analysis and extraction tool.",
+        "description_ru": "Анализ и извлечение прошивок.",
+        "tags": [
+          "firmware",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "dnSpyEx",
+        "url": "https://github.com/dnSpyEx/dnSpy",
+        "description_en": "Debugger and .NET assembly editor.",
+        "description_ru": "Отладчик и редактор сборок .NET.",
+        "tags": [
+          "dotnet",
+          "debugger",
+          "gui",
+          "open-source"
+        ]
+      }
+    ]
+  }
+}

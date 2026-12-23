@@ -1,0 +1,306 @@
+{
+  "title_ru": "Разведка: поддомены и DNS",
+  "title_en": "Recon: subdomains and DNS",
+  "description": {
+    "ru": "Поиск поддоменов, DNS-разведка, пассивные источники и проверка захвата поддоменов.",
+    "en": "Subdomain discovery, DNS recon, passive sources and subdomain takeover checks."
+  },
+  "subdomain_tools": {
+    "title_ru": "Поиск поддоменов",
+    "title_en": "Subdomain discovery",
+    "description_ru": "Активный и пассивный перебор поддоменов.",
+    "description_en": "Active and passive subdomain enumeration.",
+    "items": [
+      {
+        "name": "Amass",
+        "url": "https://github.com/owasp-amass/amass",
+        "description_en": "OWASP tool for attack surface mapping and external asset discovery.",
+        "description_ru": "Инструмент OWASP для картирования поверхности атаки и поиска внешних активов.",
+        "tags": [
+          "subdomains",
+          "recon",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "Assetfinder",
+        "url": "https://github.com/tomnomnom/assetfinder",
+        "description_en": "Finds domains and subdomains related to a given domain.",
+        "description_ru": "Находит домены и поддомены, связанные с целевым доменом.",
+        "tags": [
+          "subdomains",
+          "passive",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "Findomain",
+        "url": "https://github.com/Findomain/Findomain",
+        "description_en": "Fast cross-platform subdomain enumerator using certificate and API sources.",
+        "description_ru": "Быстрый кроссплатформенный поиск поддоменов по сертификатам и API.",
+        "tags": [
+          "subdomains",
+          "passive",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "Sublist3r",
+        "url": "https://github.com/aboul3la/Sublist3r",
+        "description_en": "Python subdomain enumeration using search engines and public services.",
+        "description_ru": "Поиск поддоменов на Python через поисковики и открытые сервисы.",
+        "tags": [
+          "subdomains",
+          "passive",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "Knockpy",
+        "url": "https://github.com/guelfoweb/knock",
+        "description_en": "Subdomain scanner with wordlist and passive modes.",
+        "description_ru": "Сканер поддоменов с режимами по словарю и по пассивным источникам.",
+        "tags": [
+          "subdomains",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "Altdns",
+        "url": "https://github.com/infosec-au/altdns",
+        "description_en": "Generates permutations of known subdomains to find more.",
+        "description_ru": "Создаёт варианты известных поддоменов, чтобы найти новые.",
+        "tags": [
+          "subdomains",
+          "permutations",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "Gotator",
+        "url": "https://github.com/Josue87/gotator",
+        "description_en": "Fast subdomain permutation generator written in Go.",
+        "description_ru": "Быстрый генератор вариантов поддоменов на Go.",
+        "tags": [
+          "subdomains",
+          "permutations",
+          "cli",
+          "open-source"
+        ]
+      }
+    ]
+  },
+  "dns_tools": {
+    "title_ru": "DNS-инструменты",
+    "title_en": "DNS tools",
+    "description_ru": "Резолверы, перебор и разведка по DNS-записям.",
+    "description_en": "Resolvers, brute-forcing and DNS record reconnaissance.",
+    "items": [
+      {
+        "name": "dnsrecon",
+        "url": "https://github.com/darkoperator/dnsrecon",
+        "description_en": "DNS enumeration script: zone transfers, brute-force, record lookups.",
+        "description_ru": "DNS-разведка: передача зоны, перебор и запросы записей.",
+        "tags": [
+          "dns",
+          "recon",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "dnsenum",
+        "url": "https://github.com/fwaeytens/dnsenum",
+        "description_en": "Perl tool for DNS enumeration and zone transfer attempts.",
+        "description_ru": "Утилита на Perl для перебора DNS и попыток передачи зоны.",
+        "tags": [
+          "dns",
+          "recon",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "Fierce",
+        "url": "https://github.com/mschwager/fierce",
+        "description_en": "DNS reconnaissance tool for locating non-contiguous IP space.",
+        "description_ru": "DNS-разведка для поиска несмежных диапазонов IP.",
+        "tags": [
+          "dns",
+          "recon",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "massdns",
+        "url": "https://github.com/blechschmidt/massdns",
+        "description_en": "High-performance bulk DNS stub resolver.",
+        "description_ru": "Высокопроизводительный массовый DNS-резолвер.",
+        "tags": [
+          "dns",
+          "resolver",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "puredns",
+        "url": "https://github.com/d3mondev/puredns",
+        "description_en": "Fast domain resolver and subdomain brute-forcing with wildcard filtering.",
+        "description_ru": "Быстрый резолвер и перебор поддоменов с фильтрацией wildcard.",
+        "tags": [
+          "dns",
+          "subdomains",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "trickest/resolvers",
+        "url": "https://github.com/trickest/resolvers",
+        "description_en": "Regularly updated list of validated public DNS resolvers.",
+        "description_ru": "Регулярно обновляемый список проверенных публичных DNS-резолверов.",
+        "tags": [
+          "dns",
+          "wordlist",
+          "dataset",
+          "open-source"
+        ]
+      }
+    ]
+  },
+  "passive_sources": {
+    "title_ru": "Пассивные источники",
+    "title_en": "Passive sources",
+    "description_ru": "Сайты, которые показывают домены и DNS без прямых запросов к цели.",
+    "description_en": "Websites that reveal domains and DNS data without touching the target.",
+    "items": [
+      {
+        "name": "crt.sh",
+        "url": "https://crt.sh",
+        "description_en": "Certificate Transparency log search that reveals domains and subdomains.",
+        "description_ru": "Поиск по журналам Certificate Transparency: домены и поддомены из сертификатов.",
+        "tags": [
+          "certificates",
+          "subdomains",
+          "online"
+        ]
+      },
+      {
+        "name": "SecurityTrails",
+        "url": "https://securitytrails.com",
+        "description_en": "DNS history, subdomains and associated domains database.",
+        "description_ru": "История DNS, поддомены и связанные домены.",
+        "tags": [
+          "dns",
+          "subdomains",
+          "online",
+          "commercial"
+        ]
+      },
+      {
+        "name": "DNSDumpster",
+        "url": "https://dnsdumpster.com",
+        "description_en": "Free domain research tool that maps DNS records and hosts.",
+        "description_ru": "Бесплатный сервис, показывающий DNS-записи и хосты домена.",
+        "tags": [
+          "dns",
+          "recon",
+          "online"
+        ]
+      },
+      {
+        "name": "ViewDNS.info",
+        "url": "https://viewdns.info",
+        "description_en": "Collection of DNS, WHOIS and reverse lookup tools.",
+        "description_ru": "Набор инструментов DNS, WHOIS и обратных запросов.",
+        "tags": [
+          "dns",
+          "whois",
+          "online"
+        ]
+      },
+      {
+        "name": "RapidDNS",
+        "url": "https://rapiddns.io",
+        "description_en": "Subdomain and reverse IP lookup service.",
+        "description_ru": "Сервис поиска поддоменов и обратного поиска по IP.",
+        "tags": [
+          "dns",
+          "subdomains",
+          "online"
+        ]
+      },
+      {
+        "name": "Robtex",
+        "url": "https://www.robtex.com",
+        "description_en": "Free DNS and network intelligence lookups.",
+        "description_ru": "Бесплатные запросы по DNS и сетевой информации.",
+        "tags": [
+          "dns",
+          "network",
+          "online"
+        ]
+      },
+      {
+        "name": "Hurricane Electric BGP Toolkit",
+        "url": "https://bgp.he.net",
+        "description_en": "BGP, ASN and IP prefix information.",
+        "description_ru": "Информация о BGP, ASN и префиксах IP.",
+        "tags": [
+          "network",
+          "asn",
+          "online"
+        ]
+      },
+      {
+        "name": "ICANN Lookup",
+        "url": "https://lookup.icann.org",
+        "description_en": "Official registration data (RDAP/WHOIS) lookup for domains and IPs.",
+        "description_ru": "Официальный поиск регистрационных данных (RDAP/WHOIS) по доменам и IP.",
+        "tags": [
+          "whois",
+          "online"
+        ]
+      }
+    ]
+  },
+  "takeover": {
+    "title_ru": "Захват поддоменов",
+    "title_en": "Subdomain takeover",
+    "description_ru": "Проверка «висящих» DNS-записей.",
+    "description_en": "Checks for dangling DNS records.",
+    "items": [
+      {
+        "name": "subjack",
+        "url": "https://github.com/haccer/subjack",
+        "description_en": "Subdomain takeover checker written in Go.",
+        "description_ru": "Проверка возможности захвата поддоменов на Go.",
+        "tags": [
+          "takeover",
+          "dns",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "can-i-take-over-xyz",
+        "url": "https://github.com/EdOverflow/can-i-take-over-xyz",
+        "description_en": "Reference list of services vulnerable to subdomain takeover.",
+        "description_ru": "Справочник сервисов, подверженных захвату поддоменов.",
+        "tags": [
+          "takeover",
+          "reference",
+          "open-source"
+        ]
+      }
+    ]
+  }
+}

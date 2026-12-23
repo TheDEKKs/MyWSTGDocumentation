@@ -1,0 +1,414 @@
+{
+  "title_ru": "Тестирование веб-приложений",
+  "title_en": "Web application testing",
+  "description": {
+    "ru": "Прокси, сканеры, специализированные проверки и расширения Burp Suite. Применять только на системах, где есть разрешение.",
+    "en": "Proxies, scanners, specialised checks and Burp Suite extensions. Use only on systems you are authorised to test."
+  },
+  "proxies": {
+    "title_ru": "Прокси и наборы",
+    "title_en": "Proxies and suites",
+    "description_ru": "Перехват и анализ HTTP-трафика.",
+    "description_en": "HTTP traffic interception and analysis.",
+    "items": [
+      {
+        "name": "Burp Suite",
+        "url": "https://portswigger.net/burp",
+        "description_en": "Industry-standard web security testing suite with proxy, scanner and repeater.",
+        "description_ru": "Стандарт отрасли для тестирования веб-безопасности: прокси, сканер, repeater.",
+        "tags": [
+          "proxy",
+          "scanner",
+          "gui",
+          "commercial"
+        ]
+      },
+      {
+        "name": "OWASP ZAP",
+        "url": "https://www.zaproxy.org",
+        "description_en": "Free open-source web proxy and scanner maintained by OWASP.",
+        "description_ru": "Бесплатный прокси и сканер с открытым кодом от OWASP.",
+        "tags": [
+          "proxy",
+          "scanner",
+          "gui",
+          "open-source"
+        ]
+      },
+      {
+        "name": "Caido",
+        "url": "https://caido.io",
+        "description_en": "Modern lightweight web security auditing proxy.",
+        "description_ru": "Современный лёгкий прокси для аудита веб-безопасности.",
+        "tags": [
+          "proxy",
+          "gui",
+          "commercial"
+        ]
+      },
+      {
+        "name": "mitmproxy",
+        "url": "https://mitmproxy.org",
+        "description_en": "Interactive TLS-capable intercepting proxy with console and web UI.",
+        "description_ru": "Интерактивный перехватывающий прокси с поддержкой TLS, консоль и веб-интерфейс.",
+        "tags": [
+          "proxy",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "Postman",
+        "url": "https://www.postman.com",
+        "description_en": "API client used to build and test API requests.",
+        "description_ru": "Клиент для создания и тестирования API-запросов.",
+        "tags": [
+          "api",
+          "gui",
+          "commercial"
+        ]
+      },
+      {
+        "name": "Fiddler",
+        "url": "https://www.telerik.com/fiddler",
+        "description_en": "Web debugging proxy for HTTP and HTTPS traffic.",
+        "description_ru": "Отладочный прокси для HTTP и HTTPS трафика.",
+        "tags": [
+          "proxy",
+          "gui",
+          "commercial"
+        ]
+      }
+    ]
+  },
+  "burp_extensions": {
+    "title_ru": "Расширения Burp Suite",
+    "title_en": "Burp Suite extensions",
+    "description_ru": "Популярные дополнения к Burp.",
+    "description_en": "Popular add-ons for Burp.",
+    "items": [
+      {
+        "name": "BApp Store",
+        "url": "https://portswigger.net/bappstore",
+        "description_en": "Official catalogue of Burp Suite extensions.",
+        "description_ru": "Официальный каталог расширений Burp Suite.",
+        "tags": [
+          "burp",
+          "reference",
+          "online"
+        ]
+      },
+      {
+        "name": "Autorize",
+        "url": "https://github.com/PortSwigger/autorize",
+        "description_en": "Automates authorization and access-control testing.",
+        "description_ru": "Автоматизирует проверку авторизации и контроля доступа.",
+        "tags": [
+          "burp",
+          "access-control",
+          "open-source"
+        ]
+      },
+      {
+        "name": "Param Miner",
+        "url": "https://github.com/PortSwigger/param-miner",
+        "description_en": "Discovers hidden parameters and unkeyed inputs.",
+        "description_ru": "Находит скрытые параметры и ненадёжные входные данные.",
+        "tags": [
+          "burp",
+          "parameters",
+          "open-source"
+        ]
+      },
+      {
+        "name": "Logger++",
+        "url": "https://github.com/PortSwigger/logger-plus-plus",
+        "description_en": "Advanced logging and filtering of Burp traffic.",
+        "description_ru": "Расширенное логирование и фильтрация трафика Burp.",
+        "tags": [
+          "burp",
+          "logging",
+          "open-source"
+        ]
+      },
+      {
+        "name": "Turbo Intruder",
+        "url": "https://github.com/PortSwigger/turbo-intruder",
+        "description_en": "High-speed request sender for race conditions and brute-forcing.",
+        "description_ru": "Высокоскоростная отправка запросов для проверки гонок и перебора.",
+        "tags": [
+          "burp",
+          "fuzzing",
+          "open-source"
+        ]
+      },
+      {
+        "name": "Collaborator Everywhere",
+        "url": "https://github.com/PortSwigger/collaborator-everywhere",
+        "description_en": "Injects Collaborator payloads to reveal hidden back-end interactions.",
+        "description_ru": "Добавляет Collaborator-нагрузки, выявляя скрытые обращения сервера.",
+        "tags": [
+          "burp",
+          "oob",
+          "open-source"
+        ]
+      }
+    ]
+  },
+  "scanners": {
+    "title_ru": "Сканеры уязвимостей",
+    "title_en": "Vulnerability scanners",
+    "description_ru": "Автоматические сканеры веб-приложений и инфраструктуры.",
+    "description_en": "Automated web application and infrastructure scanners.",
+    "items": [
+      {
+        "name": "Wapiti",
+        "url": "https://wapiti-scanner.github.io",
+        "description_en": "Black-box web vulnerability scanner.",
+        "description_ru": "Сканер веб-уязвимостей по принципу «чёрного ящика».",
+        "tags": [
+          "scanner",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "Acunetix",
+        "url": "https://www.acunetix.com",
+        "description_en": "Commercial web vulnerability scanner.",
+        "description_ru": "Коммерческий сканер веб-уязвимостей.",
+        "tags": [
+          "scanner",
+          "gui",
+          "commercial"
+        ]
+      },
+      {
+        "name": "Nessus",
+        "url": "https://www.tenable.com/products/nessus",
+        "description_en": "Widely used commercial vulnerability scanner.",
+        "description_ru": "Широко используемый коммерческий сканер уязвимостей.",
+        "tags": [
+          "scanner",
+          "gui",
+          "commercial"
+        ]
+      },
+      {
+        "name": "Greenbone OpenVAS",
+        "url": "https://www.greenbone.net",
+        "description_en": "Open-source vulnerability management platform.",
+        "description_ru": "Платформа управления уязвимостями с открытым исходным кодом.",
+        "tags": [
+          "scanner",
+          "gui",
+          "open-source"
+        ]
+      },
+      {
+        "name": "WPScan",
+        "url": "https://wpscan.com",
+        "description_en": "WordPress vulnerability scanner.",
+        "description_ru": "Сканер уязвимостей WordPress.",
+        "tags": [
+          "cms",
+          "scanner",
+          "cli"
+        ]
+      },
+      {
+        "name": "CMSeeK",
+        "url": "https://github.com/Tuhinshubhra/CMSeeK",
+        "description_en": "CMS detection and exploitation suite.",
+        "description_ru": "Определение CMS и проверка её уязвимостей.",
+        "tags": [
+          "cms",
+          "fingerprinting",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "JoomScan",
+        "url": "https://github.com/OWASP/joomscan",
+        "description_en": "OWASP scanner for Joomla installations.",
+        "description_ru": "Сканер Joomla от OWASP.",
+        "tags": [
+          "cms",
+          "scanner",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "Retire.js",
+        "url": "https://retirejs.github.io/retire.js/",
+        "description_en": "Detects use of JavaScript libraries with known vulnerabilities.",
+        "description_ru": "Находит использование JavaScript-библиотек с известными уязвимостями.",
+        "tags": [
+          "javascript",
+          "dependencies",
+          "open-source"
+        ]
+      }
+    ]
+  },
+  "specialised": {
+    "title_ru": "Специализированные проверки",
+    "title_en": "Specialised checks",
+    "description_ru": "Инструменты под конкретные классы уязвимостей.",
+    "description_en": "Tools for specific vulnerability classes.",
+    "items": [
+      {
+        "name": "sqlmap",
+        "url": "https://sqlmap.org",
+        "description_en": "Automatic SQL injection detection and exploitation tool.",
+        "description_ru": "Автоматическое обнаружение и проверка SQL-инъекций.",
+        "tags": [
+          "sqli",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "Dalfox",
+        "url": "https://github.com/hahwul/dalfox",
+        "description_en": "Fast XSS scanner and parameter analyzer.",
+        "description_ru": "Быстрый сканер XSS и анализатор параметров.",
+        "tags": [
+          "xss",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "XSStrike",
+        "url": "https://github.com/s0md3/XSStrike",
+        "description_en": "Advanced XSS detection suite with payload generation.",
+        "description_ru": "Набор для обнаружения XSS с генерацией нагрузок.",
+        "tags": [
+          "xss",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "Commix",
+        "url": "https://github.com/commixproject/commix",
+        "description_en": "Automated command injection detection tool.",
+        "description_ru": "Автоматическое обнаружение инъекций команд ОС.",
+        "tags": [
+          "injection",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "SSRFmap",
+        "url": "https://github.com/swisskyrepo/SSRFmap",
+        "description_en": "Automatic SSRF fuzzer and exploitation helper.",
+        "description_ru": "Автоматический фаззер SSRF.",
+        "tags": [
+          "ssrf",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "jwt_tool",
+        "url": "https://github.com/ticarpi/jwt_tool",
+        "description_en": "Toolkit for testing and tampering with JSON Web Tokens.",
+        "description_ru": "Набор для проверки и анализа JSON Web Token.",
+        "tags": [
+          "jwt",
+          "auth",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "InQL",
+        "url": "https://github.com/doyensec/inql",
+        "description_en": "GraphQL introspection and security testing tool.",
+        "description_ru": "Интроспекция и проверка безопасности GraphQL.",
+        "tags": [
+          "graphql",
+          "api",
+          "open-source"
+        ]
+      },
+      {
+        "name": "graphw00f",
+        "url": "https://github.com/dolevf/graphw00f",
+        "description_en": "GraphQL server engine fingerprinting.",
+        "description_ru": "Определение движка GraphQL-сервера.",
+        "tags": [
+          "graphql",
+          "fingerprinting",
+          "cli",
+          "open-source"
+        ]
+      }
+    ]
+  },
+  "tls_and_headers": {
+    "title_ru": "TLS и заголовки",
+    "title_en": "TLS and headers",
+    "description_ru": "Проверка шифрования и защитных заголовков.",
+    "description_en": "Encryption and security header checks.",
+    "items": [
+      {
+        "name": "testssl.sh",
+        "url": "https://testssl.sh",
+        "description_en": "Command-line tool to check TLS/SSL ciphers, protocols and flaws.",
+        "description_ru": "Консольная проверка шифров, протоколов и уязвимостей TLS/SSL.",
+        "tags": [
+          "tls",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "SSLyze",
+        "url": "https://github.com/nabla-c0d3/sslyze",
+        "description_en": "Fast Python TLS/SSL configuration analyzer.",
+        "description_ru": "Быстрый анализатор настроек TLS/SSL на Python.",
+        "tags": [
+          "tls",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "Qualys SSL Labs",
+        "url": "https://www.ssllabs.com/ssltest/",
+        "description_en": "Online deep analysis of a server TLS configuration.",
+        "description_ru": "Онлайн-анализ настроек TLS сервера.",
+        "tags": [
+          "tls",
+          "online"
+        ]
+      },
+      {
+        "name": "SecurityHeaders",
+        "url": "https://securityheaders.com",
+        "description_en": "Online scan of HTTP security response headers.",
+        "description_ru": "Онлайн-проверка защитных HTTP-заголовков.",
+        "tags": [
+          "headers",
+          "online"
+        ]
+      },
+      {
+        "name": "MDN HTTP Observatory",
+        "url": "https://developer.mozilla.org/en-US/observatory",
+        "description_en": "Mozilla service for checking web security best practices.",
+        "description_ru": "Сервис Mozilla для проверки лучших практик веб-безопасности.",
+        "tags": [
+          "headers",
+          "online"
+        ]
+      }
+    ]
+  }
+}

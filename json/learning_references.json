@@ -1,0 +1,405 @@
+{
+  "title_ru": "Обучение и справочники",
+  "title_en": "Learning and references",
+  "description": {
+    "ru": "Дистрибутивы, площадки для практики, bug bounty и справочники по уязвимостям.",
+    "en": "Distributions, practice platforms, bug bounty programs and vulnerability references."
+  },
+  "distros": {
+    "title_ru": "Дистрибутивы",
+    "title_en": "Distributions",
+    "description_ru": "Готовые ОС с наборами инструментов.",
+    "description_en": "Ready-made operating systems with toolsets.",
+    "items": [
+      {
+        "name": "Kali Linux",
+        "url": "https://www.kali.org",
+        "description_en": "Debian-based distribution for penetration testing.",
+        "description_ru": "Дистрибутив на основе Debian для тестирования на проникновение.",
+        "tags": [
+          "distro",
+          "open-source"
+        ]
+      },
+      {
+        "name": "Parrot Security",
+        "url": "https://parrotsec.org",
+        "description_en": "Security-oriented Linux distribution.",
+        "description_ru": "Linux-дистрибутив для задач безопасности.",
+        "tags": [
+          "distro",
+          "open-source"
+        ]
+      },
+      {
+        "name": "BlackArch",
+        "url": "https://blackarch.org",
+        "description_en": "Arch Linux based distribution with a huge tool repository.",
+        "description_ru": "Дистрибутив на Arch Linux с огромным набором инструментов.",
+        "tags": [
+          "distro",
+          "open-source"
+        ]
+      },
+      {
+        "name": "Commando VM",
+        "url": "https://github.com/mandiant/commando-vm",
+        "description_en": "Windows-based offensive security environment.",
+        "description_ru": "Среда для наступательной безопасности на Windows.",
+        "tags": [
+          "distro",
+          "windows",
+          "open-source"
+        ]
+      },
+      {
+        "name": "Tails",
+        "url": "https://tails.net",
+        "description_en": "Privacy-focused live operating system.",
+        "description_ru": "Операционная система с упором на анонимность.",
+        "tags": [
+          "privacy",
+          "distro",
+          "open-source"
+        ]
+      },
+      {
+        "name": "Whonix",
+        "url": "https://www.whonix.org",
+        "description_en": "Operating system that routes traffic through Tor.",
+        "description_ru": "ОС, направляющая трафик через Tor.",
+        "tags": [
+          "privacy",
+          "distro",
+          "open-source"
+        ]
+      }
+    ]
+  },
+  "practice": {
+    "title_ru": "Платформы для практики",
+    "title_en": "Practice platforms",
+    "description_ru": "Лаборатории, CTF и уязвимые приложения.",
+    "description_en": "Labs, CTFs and intentionally vulnerable apps.",
+    "items": [
+      {
+        "name": "TryHackMe",
+        "url": "https://tryhackme.com",
+        "description_en": "Guided learning paths and virtual rooms.",
+        "description_ru": "Обучающие маршруты и виртуальные комнаты.",
+        "tags": [
+          "learning",
+          "online"
+        ]
+      },
+      {
+        "name": "Hack The Box",
+        "url": "https://www.hackthebox.com",
+        "description_en": "Hands-on labs and competitive challenges.",
+        "description_ru": "Практические лаборатории и соревнования.",
+        "tags": [
+          "learning",
+          "ctf",
+          "online"
+        ]
+      },
+      {
+        "name": "PortSwigger Web Security Academy",
+        "url": "https://portswigger.net/web-security",
+        "description_en": "Free web security training with labs.",
+        "description_ru": "Бесплатное обучение веб-безопасности с лабораториями.",
+        "tags": [
+          "learning",
+          "web",
+          "online"
+        ]
+      },
+      {
+        "name": "PentesterLab",
+        "url": "https://pentesterlab.com",
+        "description_en": "Exercises and certifications for web security.",
+        "description_ru": "Упражнения и сертификации по веб-безопасности.",
+        "tags": [
+          "learning",
+          "online"
+        ]
+      },
+      {
+        "name": "OWASP Juice Shop",
+        "url": "https://owasp.org/www-project-juice-shop/",
+        "description_en": "Intentionally insecure web app for training.",
+        "description_ru": "Намеренно уязвимое веб-приложение для обучения.",
+        "tags": [
+          "learning",
+          "web",
+          "open-source"
+        ]
+      },
+      {
+        "name": "DVWA",
+        "url": "https://github.com/digininja/DVWA",
+        "description_en": "Damn Vulnerable Web Application for practice.",
+        "description_ru": "Уязвимое веб-приложение для тренировок.",
+        "tags": [
+          "learning",
+          "web",
+          "open-source"
+        ]
+      },
+      {
+        "name": "VulnHub",
+        "url": "https://www.vulnhub.com",
+        "description_en": "Downloadable vulnerable virtual machines.",
+        "description_ru": "Скачиваемые уязвимые виртуальные машины.",
+        "tags": [
+          "learning",
+          "online"
+        ]
+      },
+      {
+        "name": "Root Me",
+        "url": "https://www.root-me.org",
+        "description_en": "Hacking challenges and virtual environments.",
+        "description_ru": "Задачи по взлому и виртуальные среды.",
+        "tags": [
+          "learning",
+          "ctf",
+          "online"
+        ]
+      },
+      {
+        "name": "picoCTF",
+        "url": "https://picoctf.org",
+        "description_en": "Beginner-friendly CTF by Carnegie Mellon.",
+        "description_ru": "CTF для начинающих от Carnegie Mellon.",
+        "tags": [
+          "learning",
+          "ctf",
+          "online"
+        ]
+      },
+      {
+        "name": "CTFtime",
+        "url": "https://ctftime.org",
+        "description_en": "Calendar and ratings of CTF competitions.",
+        "description_ru": "Календарь и рейтинги CTF-соревнований.",
+        "tags": [
+          "ctf",
+          "online"
+        ]
+      }
+    ]
+  },
+  "bug_bounty": {
+    "title_ru": "Bug bounty",
+    "title_en": "Bug bounty",
+    "description_ru": "Площадки легальных программ поиска уязвимостей.",
+    "description_en": "Platforms for legal vulnerability disclosure programs.",
+    "items": [
+      {
+        "name": "HackerOne",
+        "url": "https://www.hackerone.com",
+        "description_en": "Largest bug bounty and disclosure platform.",
+        "description_ru": "Крупнейшая платформа bug bounty и раскрытия уязвимостей.",
+        "tags": [
+          "bounty",
+          "online"
+        ]
+      },
+      {
+        "name": "Bugcrowd",
+        "url": "https://www.bugcrowd.com",
+        "description_en": "Crowdsourced security platform.",
+        "description_ru": "Краудсорсинговая платформа безопасности.",
+        "tags": [
+          "bounty",
+          "online"
+        ]
+      },
+      {
+        "name": "Intigriti",
+        "url": "https://www.intigriti.com",
+        "description_en": "European bug bounty platform.",
+        "description_ru": "Европейская платформа bug bounty.",
+        "tags": [
+          "bounty",
+          "online"
+        ]
+      },
+      {
+        "name": "YesWeHack",
+        "url": "https://www.yeswehack.com",
+        "description_en": "Bug bounty and vulnerability disclosure platform.",
+        "description_ru": "Платформа bug bounty и раскрытия уязвимостей.",
+        "tags": [
+          "bounty",
+          "online"
+        ]
+      }
+    ]
+  },
+  "references": {
+    "title_ru": "Справочники",
+    "title_en": "References",
+    "description_ru": "Базы уязвимостей, методики и шпаргалки.",
+    "description_en": "Vulnerability databases, methodologies and cheat sheets.",
+    "items": [
+      {
+        "name": "OWASP WSTG",
+        "url": "https://owasp.org/www-project-web-security-testing-guide/",
+        "description_en": "Comprehensive guide to testing web application security.",
+        "description_ru": "Полное руководство по тестированию безопасности веб-приложений.",
+        "tags": [
+          "methodology",
+          "web"
+        ]
+      },
+      {
+        "name": "OWASP Top 10",
+        "url": "https://owasp.org/www-project-top-ten/",
+        "description_en": "Most critical web application security risks.",
+        "description_ru": "Самые критичные риски безопасности веб-приложений.",
+        "tags": [
+          "reference",
+          "web"
+        ]
+      },
+      {
+        "name": "OWASP API Security Top 10",
+        "url": "https://owasp.org/API-Security/",
+        "description_en": "Top risks for APIs.",
+        "description_ru": "Главные риски безопасности API.",
+        "tags": [
+          "reference",
+          "api"
+        ]
+      },
+      {
+        "name": "OWASP Cheat Sheet Series",
+        "url": "https://cheatsheetseries.owasp.org",
+        "description_en": "Concise guides for secure development.",
+        "description_ru": "Краткие руководства по безопасной разработке.",
+        "tags": [
+          "reference",
+          "web"
+        ]
+      },
+      {
+        "name": "HackTricks",
+        "url": "https://book.hacktricks.wiki",
+        "description_en": "Large wiki of pentesting techniques.",
+        "description_ru": "Большая вики по методам тестирования на проникновение.",
+        "tags": [
+          "reference"
+        ]
+      },
+      {
+        "name": "PayloadsAllTheThings",
+        "url": "https://github.com/swisskyrepo/PayloadsAllTheThings",
+        "description_en": "Payloads and bypasses for web security testing.",
+        "description_ru": "Нагрузки и обходы для тестирования веб-безопасности.",
+        "tags": [
+          "payloads",
+          "reference",
+          "open-source"
+        ]
+      },
+      {
+        "name": "GTFOBins",
+        "url": "https://gtfobins.github.io",
+        "description_en": "Unix binaries that can be abused for privilege escalation.",
+        "description_ru": "Программы Unix, которые можно использовать для повышения привилегий.",
+        "tags": [
+          "privesc",
+          "reference"
+        ]
+      },
+      {
+        "name": "LOLBAS",
+        "url": "https://lolbas-project.github.io",
+        "description_en": "Living off the land binaries and scripts for Windows.",
+        "description_ru": "Штатные бинарные файлы и скрипты Windows с побочным использованием.",
+        "tags": [
+          "privesc",
+          "reference"
+        ]
+      },
+      {
+        "name": "MITRE ATT&CK",
+        "url": "https://attack.mitre.org",
+        "description_en": "Knowledge base of adversary tactics and techniques.",
+        "description_ru": "База знаний о тактиках и техниках атакующих.",
+        "tags": [
+          "reference",
+          "threat-intel"
+        ]
+      },
+      {
+        "name": "NVD",
+        "url": "https://nvd.nist.gov",
+        "description_en": "US national vulnerability database.",
+        "description_ru": "Национальная база уязвимостей США.",
+        "tags": [
+          "cve",
+          "reference",
+          "online"
+        ]
+      },
+      {
+        "name": "CVE Program",
+        "url": "https://www.cve.org",
+        "description_en": "Official list of publicly known vulnerabilities.",
+        "description_ru": "Официальный перечень известных уязвимостей.",
+        "tags": [
+          "cve",
+          "reference",
+          "online"
+        ]
+      },
+      {
+        "name": "Exploit-DB",
+        "url": "https://www.exploit-db.com",
+        "description_en": "Archive of public exploits and vulnerable software.",
+        "description_ru": "Архив публичных эксплойтов и уязвимого ПО.",
+        "tags": [
+          "exploits",
+          "reference",
+          "online"
+        ]
+      },
+      {
+        "name": "Vulners",
+        "url": "https://vulners.com",
+        "description_en": "Vulnerability search engine.",
+        "description_ru": "Поисковик по уязвимостям.",
+        "tags": [
+          "cve",
+          "search",
+          "online"
+        ]
+      },
+      {
+        "name": "Sploitus",
+        "url": "https://sploitus.com",
+        "description_en": "Search engine for exploits and tools.",
+        "description_ru": "Поисковик по эксплойтам и инструментам.",
+        "tags": [
+          "exploits",
+          "search",
+          "online"
+        ]
+      },
+      {
+        "name": "Reverse Shell Generator",
+        "url": "https://www.revshells.com",
+        "description_en": "Generator of reverse shell commands for labs and CTFs.",
+        "description_ru": "Генератор команд обратной оболочки для лабораторий и CTF.",
+        "tags": [
+          "ctf",
+          "utility",
+          "online"
+        ]
+      }
+    ]
+  }
+}

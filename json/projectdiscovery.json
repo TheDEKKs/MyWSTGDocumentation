@@ -1,0 +1,268 @@
+{
+  "title_ru": "ProjectDiscovery и автоматизация",
+  "title_en": "ProjectDiscovery and automation",
+  "description": {
+    "ru": "Набор утилит ProjectDiscovery (nuclei и др.) и фреймворки, объединяющие инструменты в цепочки. httpx описан в файле web.json.",
+    "en": "The ProjectDiscovery tool suite (nuclei and others) and frameworks that chain tools together. httpx is described in web.json."
+  },
+  "pd_core": {
+    "title_ru": "Инструменты ProjectDiscovery",
+    "title_en": "ProjectDiscovery tools",
+    "description_ru": "Утилиты на Go для разведки и сканирования: от поддоменов до уязвимостей.",
+    "description_en": "Go utilities for recon and scanning, from subdomains to vulnerabilities.",
+    "items": [
+      {
+        "name": "nuclei",
+        "url": "https://github.com/projectdiscovery/nuclei",
+        "description_en": "Template-based vulnerability scanner with a large community template library.",
+        "description_ru": "Сканер уязвимостей на основе YAML-шаблонов с большой библиотекой от сообщества.",
+        "tags": [
+          "scanner",
+          "vulnerabilities",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "nuclei-templates",
+        "url": "https://github.com/projectdiscovery/nuclei-templates",
+        "description_en": "Community templates for nuclei covering CVEs, misconfigurations and exposures.",
+        "description_ru": "Шаблоны для nuclei от сообщества: CVE, ошибки конфигурации и утечки.",
+        "tags": [
+          "templates",
+          "vulnerabilities",
+          "open-source"
+        ]
+      },
+      {
+        "name": "subfinder",
+        "url": "https://github.com/projectdiscovery/subfinder",
+        "description_en": "Passive subdomain discovery using many public sources.",
+        "description_ru": "Пассивный поиск поддоменов по множеству открытых источников.",
+        "tags": [
+          "subdomains",
+          "passive",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "naabu",
+        "url": "https://github.com/projectdiscovery/naabu",
+        "description_en": "Fast port scanner written in Go.",
+        "description_ru": "Быстрый сканер портов на Go.",
+        "tags": [
+          "ports",
+          "scanner",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "katana",
+        "url": "https://github.com/projectdiscovery/katana",
+        "description_en": "Fast web crawler with headless browser mode and JavaScript parsing.",
+        "description_ru": "Быстрый краулер сайтов с headless-режимом и разбором JavaScript.",
+        "tags": [
+          "crawler",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "dnsx",
+        "url": "https://github.com/projectdiscovery/dnsx",
+        "description_en": "Fast DNS toolkit for bulk queries and resolving.",
+        "description_ru": "Быстрый DNS-инструмент для массовых запросов и резолвинга.",
+        "tags": [
+          "dns",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "shuffledns",
+        "url": "https://github.com/projectdiscovery/shuffledns",
+        "description_en": "Wrapper around massdns for subdomain brute-force with wildcard handling.",
+        "description_ru": "Обёртка над massdns для перебора поддоменов с обработкой wildcard.",
+        "tags": [
+          "subdomains",
+          "dns",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "tlsx",
+        "url": "https://github.com/projectdiscovery/tlsx",
+        "description_en": "TLS scanner that extracts certificate data and host names.",
+        "description_ru": "TLS-сканер, извлекающий данные сертификатов и имена хостов.",
+        "tags": [
+          "tls",
+          "certificates",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "interactsh",
+        "url": "https://github.com/projectdiscovery/interactsh",
+        "description_en": "Out-of-band interaction server for detecting blind vulnerabilities.",
+        "description_ru": "Сервер внеполосных взаимодействий для обнаружения «слепых» уязвимостей.",
+        "tags": [
+          "oob",
+          "vulnerabilities",
+          "open-source"
+        ]
+      },
+      {
+        "name": "uncover",
+        "url": "https://github.com/projectdiscovery/uncover",
+        "description_en": "Queries Shodan, Censys, FOFA and other engines through one interface.",
+        "description_ru": "Единый интерфейс запросов к Shodan, Censys, FOFA и другим поисковикам.",
+        "tags": [
+          "search",
+          "osint",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "asnmap",
+        "url": "https://github.com/projectdiscovery/asnmap",
+        "description_en": "Maps organizations, domains and IPs to ASN and CIDR ranges.",
+        "description_ru": "Сопоставляет организации, домены и IP с ASN и диапазонами CIDR.",
+        "tags": [
+          "network",
+          "asn",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "mapcidr",
+        "url": "https://github.com/projectdiscovery/mapcidr",
+        "description_en": "Utility for CIDR range operations: split, merge, expand.",
+        "description_ru": "Утилита для работы с диапазонами CIDR: разбиение, объединение, раскрытие.",
+        "tags": [
+          "network",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "cdncheck",
+        "url": "https://github.com/projectdiscovery/cdncheck",
+        "description_en": "Detects whether an IP belongs to a CDN, cloud provider or WAF.",
+        "description_ru": "Определяет, принадлежит ли IP CDN, облаку или WAF.",
+        "tags": [
+          "network",
+          "fingerprinting",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "notify",
+        "url": "https://github.com/projectdiscovery/notify",
+        "description_en": "Sends tool output to Slack, Telegram, Discord and other channels.",
+        "description_ru": "Отправляет результаты инструментов в Slack, Telegram, Discord и другие каналы.",
+        "tags": [
+          "automation",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "Chaos",
+        "url": "https://chaos.projectdiscovery.io",
+        "description_en": "Public dataset of subdomains collected by ProjectDiscovery.",
+        "description_ru": "Открытая база поддоменов, собранная ProjectDiscovery.",
+        "tags": [
+          "subdomains",
+          "dataset",
+          "online"
+        ]
+      }
+    ]
+  },
+  "automation_frameworks": {
+    "title_ru": "Фреймворки автоматизации",
+    "title_en": "Automation frameworks",
+    "description_ru": "Комплексы, которые запускают десятки инструментов по цепочке.",
+    "description_en": "Suites that run dozens of tools in a pipeline.",
+    "items": [
+      {
+        "name": "ReconFTW",
+        "url": "https://github.com/six2dez/reconftw",
+        "description_en": "Automated recon framework chaining many tools for subdomains, vulnerabilities and OSINT.",
+        "description_ru": "Фреймворк автоматической разведки, объединяющий десятки инструментов.",
+        "tags": [
+          "recon",
+          "automation",
+          "framework",
+          "open-source"
+        ]
+      },
+      {
+        "name": "Osmedeus",
+        "url": "https://github.com/j3ssie/osmedeus",
+        "description_en": "Workflow engine for offensive security automation and attack surface management.",
+        "description_ru": "Движок рабочих процессов для автоматизации и управления поверхностью атаки.",
+        "tags": [
+          "recon",
+          "automation",
+          "framework",
+          "open-source"
+        ]
+      },
+      {
+        "name": "Axiom",
+        "url": "https://github.com/pry0cc/axiom",
+        "description_en": "Toolkit that spreads scans across disposable cloud instances.",
+        "description_ru": "Распределяет сканирование по одноразовым облачным серверам.",
+        "tags": [
+          "automation",
+          "cloud",
+          "framework",
+          "open-source"
+        ]
+      },
+      {
+        "name": "BBOT",
+        "url": "https://github.com/blacklanternsecurity/bbot",
+        "description_en": "Recursive OSINT and attack surface scanner with a modular design.",
+        "description_ru": "Рекурсивный сканер поверхности атаки и OSINT на модульной архитектуре.",
+        "tags": [
+          "recon",
+          "osint",
+          "framework",
+          "open-source"
+        ]
+      },
+      {
+        "name": "Sn1per",
+        "url": "https://github.com/1N3/Sn1per",
+        "description_en": "All-in-one attack surface management and pentest automation platform.",
+        "description_ru": "Платформа для автоматизации разведки и тестирования на проникновение.",
+        "tags": [
+          "recon",
+          "automation",
+          "framework",
+          "open-source"
+        ]
+      },
+      {
+        "name": "Faraday",
+        "url": "https://github.com/infobyte/faraday",
+        "description_en": "Collaborative platform for aggregating and managing scan results.",
+        "description_ru": "Платформа для сбора и управления результатами сканирований.",
+        "tags": [
+          "reporting",
+          "collaboration",
+          "open-source"
+        ]
+      }
+    ]
+  }
+}

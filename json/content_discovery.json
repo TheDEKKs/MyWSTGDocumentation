@@ -1,0 +1,333 @@
+{
+  "title_ru": "Поиск контента и фаззинг",
+  "title_en": "Content discovery and fuzzing",
+  "description": {
+    "ru": "Перебор путей и параметров, краулеры, анализ JavaScript, скриншоты и словари.",
+    "en": "Path and parameter brute-forcing, crawlers, JavaScript analysis, screenshots and wordlists."
+  },
+  "fuzzers": {
+    "title_ru": "Фаззеры и перебор",
+    "title_en": "Fuzzers and brute-forcers",
+    "description_ru": "Поиск скрытых каталогов, файлов и параметров.",
+    "description_en": "Finding hidden directories, files and parameters.",
+    "items": [
+      {
+        "name": "ffuf",
+        "url": "https://github.com/ffuf/ffuf",
+        "description_en": "Fast web fuzzer written in Go for paths, vhosts and parameters.",
+        "description_ru": "Быстрый веб-фаззер на Go для путей, виртуальных хостов и параметров.",
+        "tags": [
+          "fuzzing",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "feroxbuster",
+        "url": "https://github.com/epi052/feroxbuster",
+        "description_en": "Fast recursive content discovery tool written in Rust.",
+        "description_ru": "Быстрый рекурсивный поиск контента на Rust.",
+        "tags": [
+          "fuzzing",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "Gobuster",
+        "url": "https://github.com/OJ/gobuster",
+        "description_en": "Brute-forcer for directories, DNS subdomains and virtual hosts.",
+        "description_ru": "Перебор каталогов, DNS-поддоменов и виртуальных хостов.",
+        "tags": [
+          "fuzzing",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "dirsearch",
+        "url": "https://github.com/maurosoria/dirsearch",
+        "description_en": "Advanced web path brute-forcer.",
+        "description_ru": "Расширенный перебор веб-путей.",
+        "tags": [
+          "fuzzing",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "Wfuzz",
+        "url": "https://github.com/xmendez/wfuzz",
+        "description_en": "Flexible web application fuzzer.",
+        "description_ru": "Гибкий фаззер веб-приложений.",
+        "tags": [
+          "fuzzing",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "Kiterunner",
+        "url": "https://github.com/assetnote/kiterunner",
+        "description_en": "Context-aware content discovery for APIs.",
+        "description_ru": "Поиск контента с учётом контекста для API.",
+        "tags": [
+          "api",
+          "fuzzing",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "Arjun",
+        "url": "https://github.com/s0md3/Arjun",
+        "description_en": "HTTP parameter discovery suite.",
+        "description_ru": "Поиск скрытых HTTP-параметров.",
+        "tags": [
+          "parameters",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "x8",
+        "url": "https://github.com/Sh1Yo/x8",
+        "description_en": "Hidden parameters discovery tool written in Rust.",
+        "description_ru": "Поиск скрытых параметров на Rust.",
+        "tags": [
+          "parameters",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "ParamSpider",
+        "url": "https://github.com/devanshbatham/ParamSpider",
+        "description_en": "Collects parameters from web archives.",
+        "description_ru": "Собирает параметры URL из веб-архивов.",
+        "tags": [
+          "parameters",
+          "archive",
+          "cli",
+          "open-source"
+        ]
+      }
+    ]
+  },
+  "crawlers_js": {
+    "title_ru": "Краулеры и анализ JS",
+    "title_en": "Crawlers and JS analysis",
+    "description_ru": "Сбор ссылок и поиск эндпоинтов в коде.",
+    "description_en": "Collecting links and finding endpoints in code.",
+    "items": [
+      {
+        "name": "hakrawler",
+        "url": "https://github.com/hakluke/hakrawler",
+        "description_en": "Simple fast web crawler for gathering URLs and endpoints.",
+        "description_ru": "Простой быстрый краулер для сбора URL и эндпоинтов.",
+        "tags": [
+          "crawler",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "GoSpider",
+        "url": "https://github.com/jaeles-project/gospider",
+        "description_en": "Fast web spider written in Go.",
+        "description_ru": "Быстрый веб-паук на Go.",
+        "tags": [
+          "crawler",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "LinkFinder",
+        "url": "https://github.com/GerbenJavado/LinkFinder",
+        "description_en": "Finds endpoints and parameters in JavaScript files.",
+        "description_ru": "Находит эндпоинты и параметры в JavaScript-файлах.",
+        "tags": [
+          "javascript",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "SecretFinder",
+        "url": "https://github.com/m4ll0k/SecretFinder",
+        "description_en": "Searches JavaScript files for API keys and secrets.",
+        "description_ru": "Ищет в JavaScript-файлах ключи API и секреты.",
+        "tags": [
+          "javascript",
+          "secrets",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "jsluice",
+        "url": "https://github.com/BishopFox/jsluice",
+        "description_en": "Extracts URLs, paths and secrets from JavaScript.",
+        "description_ru": "Извлекает URL, пути и секреты из JavaScript.",
+        "tags": [
+          "javascript",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "getJS",
+        "url": "https://github.com/003random/getJS",
+        "description_en": "Lists all JavaScript files referenced by a site.",
+        "description_ru": "Выводит все JavaScript-файлы, подключённые на сайте.",
+        "tags": [
+          "javascript",
+          "cli",
+          "open-source"
+        ]
+      }
+    ]
+  },
+  "tomnomnom": {
+    "title_ru": "Утилиты для конвейеров",
+    "title_en": "Pipeline helpers",
+    "description_ru": "Небольшие программы для обработки списков URL.",
+    "description_en": "Small programs for processing URL lists.",
+    "items": [
+      {
+        "name": "gf",
+        "url": "https://github.com/tomnomnom/gf",
+        "description_en": "Wrapper around grep with named patterns for interesting URLs.",
+        "description_ru": "Обёртка над grep с шаблонами для интересных URL.",
+        "tags": [
+          "filtering",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "unfurl",
+        "url": "https://github.com/tomnomnom/unfurl",
+        "description_en": "Pulls out and analyzes parts of URLs.",
+        "description_ru": "Извлекает и анализирует части URL.",
+        "tags": [
+          "urls",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "anew",
+        "url": "https://github.com/tomnomnom/anew",
+        "description_en": "Appends only new lines to a file, removing duplicates.",
+        "description_ru": "Добавляет в файл только новые строки, убирая дубликаты.",
+        "tags": [
+          "filtering",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "qsreplace",
+        "url": "https://github.com/tomnomnom/qsreplace",
+        "description_en": "Replaces query string values in URL lists.",
+        "description_ru": "Подставляет значения параметров в списках URL.",
+        "tags": [
+          "urls",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "httprobe",
+        "url": "https://github.com/tomnomnom/httprobe",
+        "description_en": "Checks which domains serve HTTP or HTTPS.",
+        "description_ru": "Проверяет, какие домены отвечают по HTTP или HTTPS.",
+        "tags": [
+          "probing",
+          "cli",
+          "open-source"
+        ]
+      }
+    ]
+  },
+  "screenshots": {
+    "title_ru": "Скриншоты",
+    "title_en": "Screenshots",
+    "description_ru": "Быстрый визуальный обзор множества сайтов.",
+    "description_en": "A quick visual overview of many sites.",
+    "items": [
+      {
+        "name": "gowitness",
+        "url": "https://github.com/sensepost/gowitness",
+        "description_en": "Web screenshot utility using headless Chrome.",
+        "description_ru": "Скриншоты сайтов через headless Chrome.",
+        "tags": [
+          "screenshots",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "EyeWitness",
+        "url": "https://github.com/RedSiege/EyeWitness",
+        "description_en": "Takes screenshots and collects server header information.",
+        "description_ru": "Делает скриншоты и собирает заголовки серверов.",
+        "tags": [
+          "screenshots",
+          "cli",
+          "open-source"
+        ]
+      }
+    ]
+  },
+  "wordlists": {
+    "title_ru": "Словари",
+    "title_en": "Wordlists",
+    "description_ru": "Наборы слов для перебора.",
+    "description_en": "Word sets for brute-forcing.",
+    "items": [
+      {
+        "name": "SecLists",
+        "url": "https://github.com/danielmiessler/SecLists",
+        "description_en": "Large collection of wordlists for usernames, paths, passwords and payloads.",
+        "description_ru": "Огромная коллекция словарей: имена, пути, пароли и нагрузки.",
+        "tags": [
+          "wordlist",
+          "open-source"
+        ]
+      },
+      {
+        "name": "Assetnote Wordlists",
+        "url": "https://wordlists.assetnote.io",
+        "description_en": "Automatically updated wordlists built from real-world data.",
+        "description_ru": "Автоматически обновляемые словари на основе реальных данных.",
+        "tags": [
+          "wordlist",
+          "online"
+        ]
+      },
+      {
+        "name": "FuzzDB",
+        "url": "https://github.com/fuzzdb-project/fuzzdb",
+        "description_en": "Dictionary of attack patterns and discovery lists.",
+        "description_ru": "Словари шаблонов атак и списков для поиска.",
+        "tags": [
+          "wordlist",
+          "open-source"
+        ]
+      },
+      {
+        "name": "Trickest Wordlists",
+        "url": "https://github.com/trickest/wordlists",
+        "description_en": "Real-world wordlists from public data, refreshed regularly.",
+        "description_ru": "Словари на основе реальных данных, регулярно обновляются.",
+        "tags": [
+          "wordlist",
+          "open-source"
+        ]
+      }
+    ]
+  }
+}

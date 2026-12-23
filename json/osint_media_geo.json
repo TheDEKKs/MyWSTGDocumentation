@@ -1,0 +1,193 @@
+{
+  "title_ru": "OSINT: изображения и геоданные",
+  "title_en": "OSINT: imagery and geolocation",
+  "description": {
+    "ru": "Проверка фото и видео, обратный поиск, карты, спутниковые снимки и отслеживание транспорта.",
+    "en": "Photo and video verification, reverse image search, maps, satellite imagery and transport tracking."
+  },
+  "images": {
+    "title_ru": "Фото и видео",
+    "title_en": "Photos and video",
+    "description_ru": "Метаданные, обратный поиск и проверка подлинности.",
+    "description_en": "Metadata, reverse search and authenticity checks.",
+    "items": [
+      {
+        "name": "ExifTool",
+        "url": "https://exiftool.org",
+        "description_en": "Reads and edits metadata in images and other files.",
+        "description_ru": "Чтение и правка метаданных изображений и других файлов.",
+        "tags": [
+          "metadata",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "TinEye",
+        "url": "https://tineye.com",
+        "description_en": "Reverse image search engine.",
+        "description_ru": "Обратный поиск по изображению.",
+        "tags": [
+          "images",
+          "search",
+          "online"
+        ]
+      },
+      {
+        "name": "Google Lens",
+        "url": "https://lens.google.com",
+        "description_en": "Visual search by photo.",
+        "description_ru": "Визуальный поиск по фотографии.",
+        "tags": [
+          "images",
+          "search",
+          "online"
+        ]
+      },
+      {
+        "name": "Yandex Images",
+        "url": "https://yandex.com/images/",
+        "description_en": "Image search with strong face and place matching.",
+        "description_ru": "Поиск по картинкам, хорошо находящий лица и места.",
+        "tags": [
+          "images",
+          "search",
+          "online"
+        ]
+      },
+      {
+        "name": "InVID-WeVerify",
+        "url": "https://www.invid-project.eu",
+        "description_en": "Browser plugin for verifying videos and images.",
+        "description_ru": "Расширение браузера для проверки видео и изображений.",
+        "tags": [
+          "verification",
+          "video",
+          "online"
+        ]
+      },
+      {
+        "name": "FotoForensics",
+        "url": "https://fotoforensics.com",
+        "description_en": "Error level analysis to spot edited images.",
+        "description_ru": "Анализ уровней ошибок для выявления правки фото.",
+        "tags": [
+          "forensics",
+          "images",
+          "online"
+        ]
+      },
+      {
+        "name": "Forensically",
+        "url": "https://29a.ch/photo-forensics/",
+        "description_en": "Free browser tools for photo forensics.",
+        "description_ru": "Бесплатные браузерные инструменты анализа фото.",
+        "tags": [
+          "forensics",
+          "images",
+          "online"
+        ]
+      }
+    ]
+  },
+  "geo": {
+    "title_ru": "Карты и спутники",
+    "title_en": "Maps and satellites",
+    "description_ru": "Определение места и времени по снимкам.",
+    "description_en": "Determining place and time from imagery.",
+    "items": [
+      {
+        "name": "Google Earth",
+        "url": "https://earth.google.com",
+        "description_en": "3D globe with historical satellite imagery.",
+        "description_ru": "3D-глобус с историческими спутниковыми снимками.",
+        "tags": [
+          "maps",
+          "satellite",
+          "online"
+        ]
+      },
+      {
+        "name": "Mapillary",
+        "url": "https://www.mapillary.com",
+        "description_en": "Crowdsourced street-level imagery.",
+        "description_ru": "Краудсорсинговые снимки улиц.",
+        "tags": [
+          "maps",
+          "street",
+          "online"
+        ]
+      },
+      {
+        "name": "Sentinel Hub EO Browser",
+        "url": "https://apps.sentinel-hub.com/eo-browser/",
+        "description_en": "Browse free satellite imagery from Copernicus missions.",
+        "description_ru": "Просмотр бесплатных спутниковых снимков Copernicus.",
+        "tags": [
+          "satellite",
+          "online"
+        ]
+      },
+      {
+        "name": "Overpass Turbo",
+        "url": "https://overpass-turbo.eu",
+        "description_en": "Query OpenStreetMap data by tags and area.",
+        "description_ru": "Запросы к данным OpenStreetMap по тегам и области.",
+        "tags": [
+          "maps",
+          "query",
+          "online"
+        ]
+      },
+      {
+        "name": "SunCalc",
+        "url": "https://www.suncalc.org",
+        "description_en": "Shows sun position and shadows for any place and time.",
+        "description_ru": "Положение солнца и тени для любого места и времени.",
+        "tags": [
+          "maps",
+          "time",
+          "online"
+        ]
+      }
+    ]
+  },
+  "tracking": {
+    "title_ru": "Отслеживание транспорта",
+    "title_en": "Transport tracking",
+    "description_ru": "Открытые данные о рейсах и судах.",
+    "description_en": "Public flight and vessel data.",
+    "items": [
+      {
+        "name": "Flightradar24",
+        "url": "https://www.flightradar24.com",
+        "description_en": "Live flight tracking.",
+        "description_ru": "Отслеживание рейсов в реальном времени.",
+        "tags": [
+          "aviation",
+          "online"
+        ]
+      },
+      {
+        "name": "ADS-B Exchange",
+        "url": "https://globe.adsbexchange.com",
+        "description_en": "Unfiltered community flight tracking.",
+        "description_ru": "Нефильтруемое отслеживание полётов от сообщества.",
+        "tags": [
+          "aviation",
+          "online"
+        ]
+      },
+      {
+        "name": "MarineTraffic",
+        "url": "https://www.marinetraffic.com",
+        "description_en": "Live ship positions and port data.",
+        "description_ru": "Положение судов и данные портов в реальном времени.",
+        "tags": [
+          "maritime",
+          "online"
+        ]
+      }
+    ]
+  }
+}

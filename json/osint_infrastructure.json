@@ -1,0 +1,235 @@
+{
+  "title_ru": "OSINT: инфраструктура и угрозы",
+  "title_en": "OSINT: infrastructure and threat intel",
+  "description": {
+    "ru": "Поисковики по устройствам и сайтам, анализ репутации, технологий и публичного кода. Shodan и Censys описаны в web.json.",
+    "en": "Device and site search engines, reputation, technology and public code lookups. Shodan and Censys are described in web.json."
+  },
+  "search_engines": {
+    "title_ru": "Поисковики по инфраструктуре",
+    "title_en": "Infrastructure search",
+    "description_ru": "Альтернативы Shodan и Censys.",
+    "description_en": "Alternatives to Shodan and Censys.",
+    "items": [
+      {
+        "name": "FOFA",
+        "url": "https://fofa.info",
+        "description_en": "Chinese cyberspace search engine for assets and services.",
+        "description_ru": "Китайский поисковик по сетевым активам и сервисам.",
+        "tags": [
+          "search",
+          "infrastructure",
+          "online"
+        ]
+      },
+      {
+        "name": "ZoomEye",
+        "url": "https://www.zoomeye.org",
+        "description_en": "Cyberspace search engine for hosts and web components.",
+        "description_ru": "Поисковик по хостам и веб-компонентам.",
+        "tags": [
+          "search",
+          "infrastructure",
+          "online"
+        ]
+      },
+      {
+        "name": "Netlas",
+        "url": "https://netlas.io",
+        "description_en": "Internet scanner with search by banners, DNS and certificates.",
+        "description_ru": "Поиск по баннерам, DNS и сертификатам.",
+        "tags": [
+          "search",
+          "infrastructure",
+          "online"
+        ]
+      },
+      {
+        "name": "Hunter.how",
+        "url": "https://hunter.how",
+        "description_en": "Search engine for internet assets and exposed services.",
+        "description_ru": "Поисковик по интернет-активам и открытым сервисам.",
+        "tags": [
+          "search",
+          "infrastructure",
+          "online"
+        ]
+      },
+      {
+        "name": "GreyNoise",
+        "url": "https://www.greynoise.io",
+        "description_en": "Shows which IPs are scanning the internet and why.",
+        "description_ru": "Показывает, какие IP сканируют интернет и зачем.",
+        "tags": [
+          "threat-intel",
+          "online"
+        ]
+      },
+      {
+        "name": "Wigle",
+        "url": "https://wigle.net",
+        "description_en": "Crowdsourced database of wireless networks.",
+        "description_ru": "Краудсорсинговая база беспроводных сетей.",
+        "tags": [
+          "wifi",
+          "geo",
+          "online"
+        ]
+      }
+    ]
+  },
+  "reputation": {
+    "title_ru": "Репутация и анализ",
+    "title_en": "Reputation and analysis",
+    "description_ru": "Проверка файлов, ссылок и IP-адресов.",
+    "description_en": "Checking files, URLs and IP addresses.",
+    "items": [
+      {
+        "name": "VirusTotal",
+        "url": "https://www.virustotal.com",
+        "description_en": "Analyzes files, URLs, domains and IPs with many engines.",
+        "description_ru": "Анализ файлов, ссылок, доменов и IP многими движками.",
+        "tags": [
+          "reputation",
+          "malware",
+          "online"
+        ]
+      },
+      {
+        "name": "urlscan.io",
+        "url": "https://urlscan.io",
+        "description_en": "Scans websites and records requests, resources and screenshots.",
+        "description_ru": "Сканирует сайты, фиксируя запросы, ресурсы и скриншоты.",
+        "tags": [
+          "reputation",
+          "online"
+        ]
+      },
+      {
+        "name": "AlienVault OTX",
+        "url": "https://otx.alienvault.com",
+        "description_en": "Open threat exchange with community indicators.",
+        "description_ru": "Открытая платформа обмена индикаторами угроз.",
+        "tags": [
+          "threat-intel",
+          "online"
+        ]
+      },
+      {
+        "name": "AbuseIPDB",
+        "url": "https://www.abuseipdb.com",
+        "description_en": "Database of reported malicious IP addresses.",
+        "description_ru": "База IP-адресов, о которых сообщали как о вредоносных.",
+        "tags": [
+          "reputation",
+          "online"
+        ]
+      },
+      {
+        "name": "IPinfo",
+        "url": "https://ipinfo.io",
+        "description_en": "IP geolocation, ASN and company data.",
+        "description_ru": "Геолокация IP, ASN и данные о компании.",
+        "tags": [
+          "ip",
+          "geo",
+          "online"
+        ]
+      },
+      {
+        "name": "MXToolbox",
+        "url": "https://mxtoolbox.com",
+        "description_en": "DNS, mail and blacklist lookups.",
+        "description_ru": "Проверки DNS, почты и чёрных списков.",
+        "tags": [
+          "dns",
+          "email",
+          "online"
+        ]
+      }
+    ]
+  },
+  "technology": {
+    "title_ru": "Технологии сайтов",
+    "title_en": "Site technologies",
+    "description_ru": "Определение стека и поиск по коду.",
+    "description_en": "Stack identification and code search.",
+    "items": [
+      {
+        "name": "Wappalyzer",
+        "url": "https://www.wappalyzer.com",
+        "description_en": "Identifies technologies used on websites.",
+        "description_ru": "Определяет технологии, используемые на сайтах.",
+        "tags": [
+          "fingerprinting",
+          "online"
+        ]
+      },
+      {
+        "name": "BuiltWith",
+        "url": "https://builtwith.com",
+        "description_en": "Technology profile and usage lists for websites.",
+        "description_ru": "Профили технологий и списки сайтов по используемому стеку.",
+        "tags": [
+          "fingerprinting",
+          "online"
+        ]
+      },
+      {
+        "name": "PublicWWW",
+        "url": "https://publicwww.com",
+        "description_en": "Source code search engine for websites.",
+        "description_ru": "Поиск по исходному коду сайтов.",
+        "tags": [
+          "search",
+          "code",
+          "online"
+        ]
+      },
+      {
+        "name": "Grep.app",
+        "url": "https://grep.app",
+        "description_en": "Searches code across a million public Git repositories.",
+        "description_ru": "Поиск по коду миллионов публичных репозиториев.",
+        "tags": [
+          "search",
+          "code",
+          "online"
+        ]
+      },
+      {
+        "name": "GitHub Code Search",
+        "url": "https://github.com/search",
+        "description_en": "Search across public code on GitHub.",
+        "description_ru": "Поиск по публичному коду на GitHub.",
+        "tags": [
+          "search",
+          "code",
+          "online"
+        ]
+      },
+      {
+        "name": "GrayhatWarfare",
+        "url": "https://buckets.grayhatwarfare.com",
+        "description_en": "Search engine for open cloud storage buckets.",
+        "description_ru": "Поисковик по открытым облачным хранилищам.",
+        "tags": [
+          "cloud",
+          "search",
+          "online"
+        ]
+      },
+      {
+        "name": "Google Hacking Database",
+        "url": "https://www.exploit-db.com/google-hacking-database",
+        "description_en": "Collection of Google search queries for finding exposed data.",
+        "description_ru": "Коллекция поисковых запросов Google для поиска открытых данных.",
+        "tags": [
+          "dorks",
+          "reference",
+          "online"
+        ]
+      }
+    ]
+  }
+}

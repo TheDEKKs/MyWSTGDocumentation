@@ -1,0 +1,251 @@
+{
+  "title_ru": "Форензика и защита",
+  "title_en": "Forensics and defense",
+  "description": {
+    "ru": "Расследование инцидентов, анализ вредоносных файлов, обмен индикаторами и инструменты для отчётов.",
+    "en": "Incident investigation, malware analysis, threat sharing and reporting tools."
+  },
+  "forensics": {
+    "title_ru": "Форензика",
+    "title_en": "Digital forensics",
+    "description_ru": "Анализ дисков, памяти и журналов.",
+    "description_en": "Analyzing disks, memory and logs.",
+    "items": [
+      {
+        "name": "Autopsy",
+        "url": "https://www.autopsy.com",
+        "description_en": "Digital forensics platform with a graphical interface.",
+        "description_ru": "Платформа цифровой криминалистики с графическим интерфейсом.",
+        "tags": [
+          "forensics",
+          "gui",
+          "open-source"
+        ]
+      },
+      {
+        "name": "The Sleuth Kit",
+        "url": "https://www.sleuthkit.org",
+        "description_en": "Command-line tools for disk image analysis.",
+        "description_ru": "Консольные инструменты анализа образов дисков.",
+        "tags": [
+          "forensics",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "Volatility 3",
+        "url": "https://github.com/volatilityfoundation/volatility3",
+        "description_en": "Memory forensics framework.",
+        "description_ru": "Фреймворк анализа дампов памяти.",
+        "tags": [
+          "forensics",
+          "memory",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "Velociraptor",
+        "url": "https://github.com/Velocidex/velociraptor",
+        "description_en": "Endpoint visibility and digital forensics at scale.",
+        "description_ru": "Сбор данных с конечных точек и форензика в масштабе.",
+        "tags": [
+          "forensics",
+          "edr",
+          "open-source"
+        ]
+      },
+      {
+        "name": "Chainsaw",
+        "url": "https://github.com/WithSecureLabs/chainsaw",
+        "description_en": "Fast hunting through Windows event logs.",
+        "description_ru": "Быстрый поиск по журналам событий Windows.",
+        "tags": [
+          "forensics",
+          "logs",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "Eric Zimmerman Tools",
+        "url": "https://ericzimmerman.github.io",
+        "description_en": "Free tools for Windows forensic artifacts.",
+        "description_ru": "Бесплатные инструменты для артефактов Windows.",
+        "tags": [
+          "forensics",
+          "windows"
+        ]
+      },
+      {
+        "name": "REMnux",
+        "url": "https://remnux.org",
+        "description_en": "Linux distribution for malware analysis.",
+        "description_ru": "Дистрибутив Linux для анализа вредоносных программ.",
+        "tags": [
+          "malware",
+          "distro",
+          "open-source"
+        ]
+      }
+    ]
+  },
+  "malware_threat": {
+    "title_ru": "Вредоносные файлы и угрозы",
+    "title_en": "Malware and threat intelligence",
+    "description_ru": "Правила обнаружения и платформы обмена данными.",
+    "description_en": "Detection rules and information sharing platforms.",
+    "items": [
+      {
+        "name": "YARA",
+        "url": "https://github.com/VirusTotal/yara",
+        "description_en": "Pattern-matching tool for identifying malware families.",
+        "description_ru": "Сопоставление шаблонов для классификации вредоносного ПО.",
+        "tags": [
+          "malware",
+          "rules",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "Sigma",
+        "url": "https://github.com/SigmaHQ/sigma",
+        "description_en": "Generic detection rule format for log events.",
+        "description_ru": "Общий формат правил обнаружения для журналов событий.",
+        "tags": [
+          "detection",
+          "rules",
+          "open-source"
+        ]
+      },
+      {
+        "name": "MISP",
+        "url": "https://www.misp-project.org",
+        "description_en": "Threat intelligence sharing platform.",
+        "description_ru": "Платформа обмена данными об угрозах.",
+        "tags": [
+          "threat-intel",
+          "platform",
+          "open-source"
+        ]
+      },
+      {
+        "name": "OpenCTI",
+        "url": "https://github.com/OpenCTI-Platform/opencti",
+        "description_en": "Platform for managing cyber threat intelligence.",
+        "description_ru": "Платформа управления данными о киберугрозах.",
+        "tags": [
+          "threat-intel",
+          "platform",
+          "open-source"
+        ]
+      },
+      {
+        "name": "ANY.RUN",
+        "url": "https://any.run",
+        "description_en": "Interactive online malware sandbox.",
+        "description_ru": "Интерактивная онлайн-песочница для вредоносных файлов.",
+        "tags": [
+          "malware",
+          "sandbox",
+          "online",
+          "commercial"
+        ]
+      },
+      {
+        "name": "Hybrid Analysis",
+        "url": "https://www.hybrid-analysis.com",
+        "description_en": "Free malware analysis service.",
+        "description_ru": "Бесплатный сервис анализа вредоносных файлов.",
+        "tags": [
+          "malware",
+          "sandbox",
+          "online"
+        ]
+      },
+      {
+        "name": "CAPEv2",
+        "url": "https://github.com/kevoreilly/CAPEv2",
+        "description_en": "Malware sandbox with configuration extraction.",
+        "description_ru": "Песочница с извлечением конфигураций вредоносного ПО.",
+        "tags": [
+          "malware",
+          "sandbox",
+          "open-source"
+        ]
+      }
+    ]
+  },
+  "utilities_reporting": {
+    "title_ru": "Утилиты и отчёты",
+    "title_en": "Utilities and reporting",
+    "description_ru": "Помощники для заметок, данных и отчётов.",
+    "description_en": "Helpers for notes, data and reports.",
+    "items": [
+      {
+        "name": "CyberChef",
+        "url": "https://gchq.github.io/CyberChef/",
+        "description_en": "Web app for encoding, decoding and data analysis.",
+        "description_ru": "Веб-приложение для кодирования, декодирования и анализа данных.",
+        "tags": [
+          "utility",
+          "online"
+        ]
+      },
+      {
+        "name": "jq",
+        "url": "https://jqlang.github.io/jq/",
+        "description_en": "Command-line JSON processor.",
+        "description_ru": "Консольный обработчик JSON.",
+        "tags": [
+          "utility",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "CherryTree",
+        "url": "https://www.giuspen.net/cherrytree/",
+        "description_en": "Hierarchical note-taking application.",
+        "description_ru": "Приложение для иерархических заметок.",
+        "tags": [
+          "notes",
+          "gui",
+          "open-source"
+        ]
+      },
+      {
+        "name": "Dradis",
+        "url": "https://dradisframework.com",
+        "description_en": "Collaboration and reporting platform for security teams.",
+        "description_ru": "Платформа совместной работы и отчётов для команд безопасности.",
+        "tags": [
+          "reporting",
+          "collaboration"
+        ]
+      },
+      {
+        "name": "SysReptor",
+        "url": "https://github.com/Syslifters/sysreptor",
+        "description_en": "Pentest reporting platform with templates.",
+        "description_ru": "Платформа отчётов пентеста с шаблонами.",
+        "tags": [
+          "reporting",
+          "open-source"
+        ]
+      },
+      {
+        "name": "PwnDoc",
+        "url": "https://github.com/pwndoc/pwndoc",
+        "description_en": "Pentest report generator for teams.",
+        "description_ru": "Генератор отчётов пентеста для команд.",
+        "tags": [
+          "reporting",
+          "open-source"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,268 @@
+{
+  "title_ru": "OSINT: люди, ники и почта",
+  "title_en": "OSINT: people, usernames and email",
+  "description": {
+    "ru": "Поиск по именам пользователей, почте, телефонам, утечкам и фреймворки сбора данных. Соблюдайте законы о персональных данных.",
+    "en": "Username, email and phone lookups, breach data and data-collection frameworks. Respect privacy laws."
+  },
+  "usernames": {
+    "title_ru": "Ники и соцсети",
+    "title_en": "Usernames and social media",
+    "description_ru": "Поиск аккаунтов по никнейму и сбор открытых данных.",
+    "description_en": "Finding accounts by username and gathering public data.",
+    "items": [
+      {
+        "name": "Sherlock",
+        "url": "https://github.com/sherlock-project/sherlock",
+        "description_en": "Hunts for usernames across social networks.",
+        "description_ru": "Ищет никнеймы в социальных сетях.",
+        "tags": [
+          "username",
+          "social",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "Maigret",
+        "url": "https://github.com/soxoj/maigret",
+        "description_en": "Builds a profile from a username across thousands of sites.",
+        "description_ru": "Собирает досье по нику на тысячах сайтов.",
+        "tags": [
+          "username",
+          "social",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "WhatsMyName",
+        "url": "https://whatsmyname.app",
+        "description_en": "Web interface for checking a username across many sites.",
+        "description_ru": "Веб-интерфейс проверки ника на множестве сайтов.",
+        "tags": [
+          "username",
+          "online"
+        ]
+      },
+      {
+        "name": "Social Analyzer",
+        "url": "https://github.com/qeeqbox/social-analyzer",
+        "description_en": "Analyzes and finds a person profile across social media.",
+        "description_ru": "Анализ и поиск профилей человека в соцсетях.",
+        "tags": [
+          "social",
+          "username",
+          "open-source"
+        ]
+      },
+      {
+        "name": "Instaloader",
+        "url": "https://github.com/instaloader/instaloader",
+        "description_en": "Downloads public Instagram posts and metadata.",
+        "description_ru": "Скачивает публичные посты Instagram и метаданные.",
+        "tags": [
+          "social",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "yt-dlp",
+        "url": "https://github.com/yt-dlp/yt-dlp",
+        "description_en": "Downloads video and audio from many platforms for archiving.",
+        "description_ru": "Скачивает видео и аудио со многих платформ для архивации.",
+        "tags": [
+          "media",
+          "archive",
+          "cli",
+          "open-source"
+        ]
+      }
+    ]
+  },
+  "email_phone": {
+    "title_ru": "Почта, телефоны и утечки",
+    "title_en": "Email, phone and leaks",
+    "description_ru": "Проверка адресов, номеров и утёкших данных.",
+    "description_en": "Checking addresses, numbers and leaked data.",
+    "items": [
+      {
+        "name": "Have I Been Pwned",
+        "url": "https://haveibeenpwned.com",
+        "description_en": "Checks whether an email appears in known data breaches.",
+        "description_ru": "Проверяет, встречается ли почта в известных утечках.",
+        "tags": [
+          "breaches",
+          "email",
+          "online"
+        ]
+      },
+      {
+        "name": "Hunter.io",
+        "url": "https://hunter.io",
+        "description_en": "Finds and verifies professional email addresses by domain.",
+        "description_ru": "Поиск и проверка рабочих адресов почты по домену.",
+        "tags": [
+          "email",
+          "online",
+          "commercial"
+        ]
+      },
+      {
+        "name": "Epieos",
+        "url": "https://epieos.com",
+        "description_en": "Looks up accounts linked to an email or phone.",
+        "description_ru": "Находит аккаунты, связанные с почтой или телефоном.",
+        "tags": [
+          "email",
+          "phone",
+          "online"
+        ]
+      },
+      {
+        "name": "EmailRep",
+        "url": "https://emailrep.io",
+        "description_en": "Reputation and risk information for email addresses.",
+        "description_ru": "Репутация и риск для адресов электронной почты.",
+        "tags": [
+          "email",
+          "online"
+        ]
+      },
+      {
+        "name": "Holehe",
+        "url": "https://github.com/megadose/holehe",
+        "description_en": "Checks which sites an email is registered on.",
+        "description_ru": "Проверяет, на каких сайтах зарегистрирована почта.",
+        "tags": [
+          "email",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "GHunt",
+        "url": "https://github.com/mxrch/GHunt",
+        "description_en": "Extracts public information from Google accounts.",
+        "description_ru": "Собирает открытые данные Google-аккаунтов.",
+        "tags": [
+          "email",
+          "google",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "PhoneInfoga",
+        "url": "https://github.com/sundowndev/phoneinfoga",
+        "description_en": "Gathers information about international phone numbers.",
+        "description_ru": "Сбор сведений о международных номерах телефонов.",
+        "tags": [
+          "phone",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "IntelligenceX",
+        "url": "https://intelx.io",
+        "description_en": "Search engine for leaks, darknet and public data archives.",
+        "description_ru": "Поисковик по утечкам, даркнету и архивам данных.",
+        "tags": [
+          "leaks",
+          "search",
+          "online",
+          "commercial"
+        ]
+      },
+      {
+        "name": "DeHashed",
+        "url": "https://dehashed.com",
+        "description_en": "Searchable database of leaked credentials.",
+        "description_ru": "База утёкших учётных данных с поиском.",
+        "tags": [
+          "leaks",
+          "online",
+          "commercial"
+        ]
+      }
+    ]
+  },
+  "frameworks": {
+    "title_ru": "Фреймворки и агрегаторы",
+    "title_en": "Frameworks and aggregators",
+    "description_ru": "Объединяют множество источников в одном месте.",
+    "description_en": "Combine many sources in one place.",
+    "items": [
+      {
+        "name": "Maltego",
+        "url": "https://www.maltego.com",
+        "description_en": "Link analysis platform for investigating relationships between entities.",
+        "description_ru": "Платформа анализа связей между объектами.",
+        "tags": [
+          "osint",
+          "gui",
+          "commercial"
+        ]
+      },
+      {
+        "name": "SpiderFoot",
+        "url": "https://github.com/smicallef/spiderfoot",
+        "description_en": "OSINT automation tool with over 200 modules.",
+        "description_ru": "Автоматизация OSINT с более чем 200 модулями.",
+        "tags": [
+          "osint",
+          "automation",
+          "open-source"
+        ]
+      },
+      {
+        "name": "theHarvester",
+        "url": "https://github.com/laramies/theHarvester",
+        "description_en": "Gathers emails, names, subdomains and hosts from public sources.",
+        "description_ru": "Собирает почту, имена, поддомены и хосты из открытых источников.",
+        "tags": [
+          "osint",
+          "recon",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "Recon-ng",
+        "url": "https://github.com/lanmaster53/recon-ng",
+        "description_en": "Modular web reconnaissance framework.",
+        "description_ru": "Модульный фреймворк веб-разведки.",
+        "tags": [
+          "osint",
+          "framework",
+          "cli",
+          "open-source"
+        ]
+      },
+      {
+        "name": "OSINT Framework",
+        "url": "https://osintframework.com",
+        "description_en": "Directory of OSINT tools grouped by category.",
+        "description_ru": "Каталог инструментов OSINT по категориям.",
+        "tags": [
+          "osint",
+          "reference",
+          "online"
+        ]
+      },
+      {
+        "name": "Bellingcat Toolkit",
+        "url": "https://bellingcat.gitbook.io/toolkit",
+        "description_en": "Bellingcat guide to open-source investigation tools.",
+        "description_ru": "Справочник Bellingcat по инструментам расследований.",
+        "tags": [
+          "osint",
+          "reference",
+          "online"
+        ]
+      }
+    ]
+  }
+}
